@@ -1,18 +1,27 @@
 ---
-interface Props { en: string; title: string; lead?: string; crumbs?: { href: string; label: string }[] }
-const { en, title, lead, crumbs = [] } = Astro.props;
+// 下層ページの見出し。写真があれば右側（スマホでは上）に大きく出す
+interface Props { en: string; title: string; lead?: string; photo?: string; photoPos?: string; crumbs?: { href: string; label: string }[] }
+const { en, title, lead, photo, photoPos = 'center', crumbs = [] } = Astro.props;
 ---
-<section class="bg-dawn-sky text-white">
-  <div class="container-x pt-14 pb-16 sm:pt-20 sm:pb-24">
-    <nav aria-label="パンくず" class="text-xs text-white/60">
-      <ol class="flex flex-wrap gap-1.5">
-        <li><a href="/" class="hover:text-white">ホーム</a></li>
-        {crumbs.map((c) => <li>/ <a href={c.href} class="hover:text-white">{c.label}</a></li>)}
-        <li aria-current="page">/ {title}</li>
-      </ol>
-    </nav>
-    <p class="mt-6 font-en text-sm tracking-[0.3em] text-dawn-300 uppercase">{en}</p>
-    <h1 class="mt-2 text-3xl sm:text-4xl font-black" data-split>{title}</h1>
-    {lead && <p class="mt-4 max-w-2xl text-white/80 reveal">{lead}</p>}
+<section class="relative overflow-hidden bg-white">
+  <div class:list={['container-x grid items-center gap-8', photo ? 'py-10 md:grid-cols-[1fr_1.1fr] md:py-16' : 'py-14 sm:py-20']}>
+    <div class:list={[photo && 'order-2 md:order-1']}>
+      <nav aria-label="パンくず" class="text-xs text-muted">
+        <ol class="flex flex-wrap gap-1.5">
+          <li><a href="/" class="hover:text-blue-600">トップ</a></li>
+          {crumbs.map((c) => <li>/ <a href={c.href} class="hover:text-blue-600">{c.label}</a></li>)}
+          <li aria-current="page">/ {title}</li>
+        </ol>
+      </nav>
+      <p class="eyebrow mt-8">{en}</p>
+      <h1 class="mt-2 text-3xl font-semibold text-navy-900 sm:text-[2.6rem]" data-split>{title}</h1>
+      <span class="rule-gold mt-6"></span>
+      {lead && <p class="mt-6 max-w-xl text-muted reveal">{lead}</p>}
+    </div>
+    {photo && (
+      <div class="order-1 -mx-4 aspect-[16/10] overflow-hidden sm:mx-0 md:order-2" data-img-reveal>
+        <img src={photo} alt="" class="h-full w-full object-cover" style={`object-position:${photoPos}`} loading="eager" />
+      </div>
+    )}
   </div>
 </section>

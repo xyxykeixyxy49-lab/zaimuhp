@@ -5,7 +5,7 @@
 //   node tools/check-terms.mjs            # src/（原稿・コード）と dist/（ビルド後のHTML）を検査
 //   node tools/check-terms.mjs path ...   # 指定ファイル/フォルダを検査
 //
-// ルールの根拠は docs/brand-guideline.md。指摘が1件でもあれば終了コード 1（ビルド・CIを止める）。
+// ルールの根拠は 2026-11-28 の打ち合わせ（README 参照）。指摘が1件でもあれば終了コード 1（ビルド・CIを止める）。
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,15 +13,15 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TARGET_EXT = new Set(['.html', '.htm', '.md', '.mdx', '.txt', '.astro', '.ts']);
 const HTML_EXT = new Set(['.html', '.htm', '.astro']);
-const FOOTNOTE = '「戦略MG®」は、株式会社戦略MG研究所の登録商標です';
 
+// 2026-11-28 の打ち合わせで「MG」という名前自体を使わない方針に変更（講師規約のため）。
+// 研修は「経営シミュレーション研修」、サービス名は「未来経営ラボ」と書く。
 const NG_RULES = [
-  [/マネジメントゲーム\s*[（(]?\s*MG/g, 'NG「マネジメントゲームMG」→「戦略MG」を使う'],
-  [/(?<!戦略MG)マネジメントゲーム/g, 'NG「マネジメントゲーム」単独 →「戦略MGマネジメントゲーム」と書く'],
-  [/戦略MG会計/g, 'NG「戦略MG会計」'],
-  [/戦略会計/g, 'NG「戦略会計」（戦略会計STRACも確認が取れるまで使用不可）'],
+  [/(?<![A-Za-z])MG(?![A-Za-z])/g, 'NG「MG」は使わない →「経営シミュレーション研修」「未来経営ラボ」と書く'],
+  [/ＭＧ/g, 'NG「ＭＧ」(全角)は使わない'],
+  [/マネジメントゲーム/g, 'NG「マネジメントゲーム」は使わない'],
+  [/戦略会計/g, 'NG「戦略会計」'],
   [/STRAC/gi, 'NG「STRAC」'],
-  [/(?<!戦略)MG(?![A-Za-z])/g, '「MG」単独 →「戦略MG」と書く'],
 ];
 
 // コメント・script・style・タグを除いた本文だけを検査する（クラス名等の誤検知を防ぐ）
@@ -48,10 +48,6 @@ function check(file) {
       for (const _ of line.matchAll(re)) errors.push(`${rel}:${i + 1}: ${msg}  …${line.trim().slice(0, 60)}`);
     }
   });
-  if ((ext === '.html' || ext === '.htm') && body.includes('戦略MG')) {
-    if (!body.includes('戦略MG®')) errors.push(`${rel}: 初出に「戦略MG®」表記がない`);
-    if (!body.includes(FOOTNOTE)) errors.push(`${rel}: 登録商標の注記（${FOOTNOTE}）がない`);
-  }
   return errors;
 }
 

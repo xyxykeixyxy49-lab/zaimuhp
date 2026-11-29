@@ -2,13 +2,19 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// お知らせ・イベント。src/content/news/ に Markdown を1つ足すと、トップと一覧に載る（書き方は docs/how-to-update.md）
 const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
-    category: z.enum(['お知らせ', '開催報告', 'コラム']).default('お知らせ'),
+    category: z.enum(['お知らせ', 'イベント', '開催報告']).default('お知らせ'),
     description: z.string().optional(),
+    // イベントのときだけ使う項目
+    eventDate: z.string().optional(), // 例：'2026年12月16日（水）'
+    place: z.string().optional(),
+    fee: z.string().optional(),
+    applyUrl: z.string().url().optional(),
     draft: z.boolean().default(false),
   }),
 });

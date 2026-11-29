@@ -2,26 +2,30 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import NewsList from '../../components/NewsList.astro';
+import ContactCta from '../../components/ContactCta.astro';
 const news = (await getCollection('news', (n) => !n.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const cats = ['すべて', 'お知らせ', 'イベント', '開催報告'] as const;
 ---
-<Base title="お知らせ・コラム" description="未来会計の夜明けからのお知らせ、開催報告、経営・会計コラム。">
-  <PageHero en="News & Column" title="お知らせ・コラム" />
+<Base title="お知らせ・イベント" description="compassion consulting株式会社からのお知らせ、公開研修・セミナーなどのイベント案内。">
+  <PageHero en="News & Events" title="お知らせ・イベント" lead="公開研修やセミナーの日程、会社からのお知らせを掲載します。" />
   <section class="section">
-    <div class="container-x max-w-3xl">
-      <ul class="divide-y divide-black/10 border-y border-black/10">
-        {news.map((n) => (
-          <li>
-            <a href={`/news/${n.id}/`} class="block py-6 hover:text-dawn-600">
-              <span class="flex items-center gap-3 text-sm text-muted">
-                <time datetime={n.data.date.toISOString()}>{n.data.date.toLocaleDateString('ja-JP')}</time>
-                <span class="badge bg-dawn-50 text-dawn-600">{n.data.category}</span>
-              </span>
-              <span class="mt-1 block text-lg font-bold">{n.data.title}</span>
-              {n.data.description && <span class="mt-1 block text-sm text-muted">{n.data.description}</span>}
-            </a>
-          </li>
-        ))}
-      </ul>
+    <div class="container-x max-w-4xl">
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="種類で絞り込む">
+        {cats.map((c, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-cat={c} class="border border-navy-800/30 px-4 py-1.5 text-sm font-bold text-navy-800 aria-selected:bg-navy-800 aria-selected:text-white">{c}</button>)}
+      </div>
+      <div class="mt-8" id="news-list"><NewsList items={news} /></div>
     </div>
   </section>
+  <ContactCta />
 </Base>
+<script>
+  // 種類のボタンで一覧を絞り込む
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-cat]');
+  const rows = document.querySelectorAll<HTMLLIElement>('#news-list li');
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    const c = t.dataset.cat;
+    rows.forEach((r) => { r.hidden = c !== 'すべて' && r.querySelector('.badge')?.textContent !== c; });
+  }));
+</script>

@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import CtaBand from '../../components/CtaBand.astro';
+import ContactCta from '../../components/ContactCta.astro';
 
 export async function getStaticPaths() {
   const news = await getCollection('news', (n) => !n.data.draft);
@@ -10,12 +10,24 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const d = entry.data;
 ---
-<Base title={entry.data.title} description={entry.data.description}>
-  <PageHero en={entry.data.category === 'コラム' ? 'Column' : 'News'} title={entry.data.title} lead={entry.data.date.toLocaleDateString('ja-JP')} crumbs={[{ href: '/news/', label: 'お知らせ・コラム' }]} />
-  <article class="section">
-    <div class="container-x max-w-3xl prose-ja"><Content /></div>
-    <div class="container-x max-w-3xl mt-12"><a href="/news/" class="text-sm font-bold text-dawn-600">← 一覧へ戻る</a></div>
+<Base title={d.title} description={d.description}>
+  <PageHero en={d.category === 'イベント' ? 'Event' : 'News'} title={d.title} lead={d.date.toLocaleDateString('ja-JP')} crumbs={[{ href: '/news/', label: 'お知らせ・イベント' }]} />
+  <article class="section !pt-4">
+    <div class="container-x max-w-3xl">
+      {d.category === 'イベント' && (
+        <dl class="card mb-10 grid gap-3 border-t-4 border-orange-500 text-sm sm:grid-cols-[7em_1fr]">
+          {d.eventDate && <><dt class="font-bold text-navy-900">日時</dt><dd>{d.eventDate}</dd></>}
+          {d.place && <><dt class="font-bold text-navy-900">会場</dt><dd>{d.place}</dd></>}
+          {d.fee && <><dt class="font-bold text-navy-900">参加費</dt><dd>{d.fee}</dd></>}
+          <dt class="font-bold text-navy-900">お申し込み</dt>
+          <dd>{d.applyUrl ? <a href={d.applyUrl} class="btn-accent !py-2.5" target="_blank" rel="noopener">申込ページへ</a> : <span>申込ページは準備中です。<a href="/contact/" class="text-blue-600 underline underline-offset-4">お問い合わせ</a>からご連絡ください。</span>}</dd>
+        </dl>
+      )}
+      <div class="prose-ja"><Content /></div>
+      <a href="/news/" class="mt-12 inline-block text-sm font-bold text-blue-600">← 一覧へ戻る</a>
+    </div>
   </article>
-  <CtaBand />
+  <ContactCta />
 </Base>

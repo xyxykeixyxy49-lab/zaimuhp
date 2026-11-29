@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { site } from '../data/site';
+import { message, trainers, values } from '../data/company';
+
+const profile = [
+  ['会社名', `${site.name}（${site.nameKana}）`],
+  ['英語表記', site.nameEn],
+  ['代表者', `${site.representativeTitle} ${site.representative}`],
+  ['設立', site.founded],
+  ['所在地', site.address],
+  ['事業内容', site.business.join('\n')],
+  ['連絡先', `TEL ${site.tel}\nMail ${site.email}`],
+];
+const anchors = [
+  { href: '#message', label: '代表あいさつ' },
+  { href: '#values', label: '大切にしていること' },
+  { href: '#trainers', label: '講師紹介' },
+  { href: '#profile', label: '会社情報' },
+];
+---
+<Base title="会社概要" description="compassion consulting株式会社の代表あいさつ、大切にしていること、講師紹介、会社情報。">
+  <PageHero en="Company" title="会社概要" lead={`「${site.motto}」を信条に、研修・財務・営業の3つの事業で、経営者と組織の判断を支えます。`} photo="/photos/nakagawa-5442.jpg" photoPos="55% 35%" />
+
+  <nav class="border-y border-black/10 bg-white" aria-label="ページ内メニュー">
+    <ul class="container-x flex gap-6 overflow-x-auto py-4 text-sm font-bold text-navy-800 whitespace-nowrap">
+      {anchors.map((a) => <li><a href={a.href} class="hover:text-blue-600">{a.label}</a></li>)}
+    </ul>
+  </nav>
+
+  <section id="message" class="section scroll-mt-24">
+    <div class="container-x grid gap-12 md:grid-cols-[0.9fr_1.1fr]">
+      <div class="aspect-[4/5] overflow-hidden" data-img-reveal>
+        <img src="/photos/nakagawa-5220.jpg" alt={`${site.representativeTitle} ${site.representative}`} class="h-full w-full object-cover object-[45%_30%]" loading="lazy" />
+      </div>
+      <div>
+        <SectionTitle en="Message" title={message.title} />
+        {message.body.map((p) => <p class="mt-6 reveal">{p}</p>)}
+        <p class="mt-8 text-right reveal"><span class="text-sm text-muted">{site.name}　{site.representativeTitle}</span><br /><span class="font-serif text-2xl font-semibold text-navy-900">{site.representative}</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="values" class="section scroll-mt-24 bg-navy-900 text-white">
+    <div class="container-x">
+      <SectionTitle en="Our Values" title="大切にしていること" light lead="合言葉は「利よりも、義を。」。目先の利益ではなく、お客様にとって本当に正しいことを選び続けます。" />
+      <ol class="mt-12 grid gap-px bg-white/15 md:grid-cols-3" data-stagger>
+        {values.map((v) => (
+          <li class="bg-navy-900 py-8 md:px-8">
+            <p class="flex items-baseline gap-3"><span class="font-en text-4xl text-gold-400">{v.no}</span><span class="font-en italic text-white/60">{v.en}</span></p>
+            <h3 class="mt-3 text-xl font-semibold">{v.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-white/75">{v.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="trainers" class="section scroll-mt-24 bg-white">
+    <div class="container-x">
+      <SectionTitle en="Trainers" title="講師紹介" />
+      <ul class="mt-12 grid gap-10 md:grid-cols-2" data-stagger>
+        {trainers.map((t) => (
+          <li class="grid grid-cols-[120px_1fr] gap-5 sm:grid-cols-[180px_1fr] sm:gap-8">
+            <div class="aspect-[3/4] overflow-hidden bg-mist">
+              {t.photo
+                ? <img src={t.photo} alt={t.name} class="h-full w-full object-cover object-[50%_25%]" loading="lazy" />
+                : <span class="grid h-full place-items-center text-xs text-muted">写真準備中</span>}
+            </div>
+            <div>
+              <p class="text-sm font-bold text-bronze-500">{t.role}</p>
+              <h3 class="mt-1 text-2xl font-semibold text-navy-900">{t.name}</h3>
+              <p class="text-xs tracking-widest text-muted">{t.kana}</p>
+              <p class="mt-4 text-sm leading-relaxed">{t.bio}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="profile" class="section scroll-mt-24">
+    <div class="container-x max-w-4xl">
+      <SectionTitle en="Company Profile" title="会社情報" />
+      <dl class="mt-10 border-t border-navy-800 reveal">
+        {profile.map(([k, v]) => (
+          <div class="grid gap-1 border-b border-black/10 py-5 sm:grid-cols-[10em_1fr] sm:gap-6">
+            <dt class="text-sm font-bold text-navy-900">{k}</dt>
+            <dd class="whitespace-pre-line">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <ContactCta />
+</Base>
