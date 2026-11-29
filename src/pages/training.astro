@@ -1,0 +1,149 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ContactCta from '../components/ContactCta.astro';
+import NewsList from '../components/NewsList.astro';
+import { organizerVoices, voices } from '../data/company';
+
+const events = (await getCollection('news', (n) => !n.data.draft && n.data.category === 'イベント')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const points = [
+  { title: '会社の数字が「わかる」', body: '仕入れ・販売・投資の判断が、利益とお金の残り方にどうつながるのか。自分の手で決算まで行うので、決算書の見方が体で身につきます。' },
+  { title: '計画を立てる力がつく', body: '計画なしで進めた期と、計画を立てて臨んだ期。結果の差を体験することで、計画と振り返りの大切さが腹に落ちます。' },
+  { title: '部署をこえた共通言語に', body: '営業・製造・事務など立場の違う社員が、同じ「経営の目線」で話せるようになります。新人から幹部まで、一緒に受講できます。' },
+];
+const targets = ['経営者・後継者の方', '幹部・管理職の方', '数字に苦手意識のある社員の方', '新入社員・若手社員の研修に', '社員研修に助成金を活用したい人事ご担当の方'];
+const flow = [
+  { title: 'お問い合わせ', body: 'フォームまたはお電話でご連絡ください。' },
+  { title: 'ヒアリング・ご提案', body: '人数・日程・ねらいを伺い、研修内容とお見積りをご提案します。' },
+  { title: '助成金の準備', body: '提携する社会保険労務士が、助成金の申請準備をお手伝いします。' },
+  { title: '研修の実施', body: '御社または会場で研修を行います（2日間〜）。' },
+  { title: '振り返り・助成金の受給', body: '研修後のフォローと、助成金の受給までご案内します。' },
+];
+---
+<Base title="研修事業｜未来経営ラボ" description="経営シミュレーション研修「未来経営ラボ」。会社の数字と意思決定のつながりを体験で学ぶ企業研修です。助成金の活用で、費用の約7割が戻る仕組みもご案内します。">
+  <PageHero en="Training" title="研修事業｜未来経営ラボ" lead="一人ひとりが社長になって会社を経営する、体験型の経営シミュレーション研修です。会社の数字と判断のつながりを、楽しみながら体で覚えます。" photo="/photos/nakagawa-5259.jpg" photoPos="60% 35%" />
+
+  <!-- 研修の特徴 -->
+  <section class="section bg-white">
+    <div class="container-x">
+      <SectionTitle en="About" title="経営シミュレーション研修とは" lead="参加者一人ひとりが社長となり、仕入れ・販売・投資・採用などの判断を重ねて会社を経営します。各期の終わりには自分の手で決算を行い、判断の結果を数字で確かめます。座って聞くだけの研修ではなく、手を動かし、考え、仲間と振り返る研修です。" />
+      <ol class="mt-14 grid gap-8 md:grid-cols-3" data-stagger>
+        {points.map((p, i) => (
+          <li class="border-t border-gold-400 pt-6">
+            <span class="font-en text-3xl text-gold-400">0{i + 1}</span>
+            <h3 class="mt-2 text-lg font-semibold text-navy-900">{p.title}</h3>
+            <p class="mt-3 text-sm text-muted">{p.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 対象 -->
+  <section class="section">
+    <div class="container-x grid gap-12 md:grid-cols-[1fr_1fr] md:items-center">
+      <div class="aspect-[4/3] overflow-hidden" data-img-reveal>
+        <img src="/photos/nakagawa-5317.jpg" alt="" class="h-full w-full object-cover object-[50%_35%]" loading="lazy" />
+      </div>
+      <div>
+        <SectionTitle en="For You" title="こんな方・会社におすすめです" />
+        <ul class="mt-8 grid gap-3" data-stagger>
+          {targets.map((t) => <li class="flex items-start gap-3 border-b border-black/10 pb-3"><span class="mt-2.5 size-1.5 shrink-0 bg-orange-500"></span>{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 料金と助成金 -->
+  <section id="price" class="section bg-white">
+    <div class="container-x">
+      <SectionTitle en="Price" title="料金と助成金" lead="社会保険労務士と提携し、国の助成金を使った研修をご提案しています。条件を満たすと、研修費用のおよそ7割が助成金で戻ってきます。" />
+      <div class="mt-12 grid gap-8 lg:grid-cols-[1.1fr_1fr]">
+        <div class="card border-t-4 border-navy-800 reveal">
+          <p class="text-sm font-bold text-bronze-500">企業研修パッケージ</p>
+          <p class="mt-3 font-serif text-navy-900"><span class="text-5xl font-semibold tracking-tight">36</span><span class="text-2xl font-semibold">万円</span><span class="ml-1 text-base">（税別）から</span></p>
+          <p class="mt-2 text-sm text-muted">8名・2日間の場合</p>
+          <ul class="mt-6 grid gap-2 border-t border-black/10 pt-6 text-sm">
+            <li>※ 講師の旅費交通費は別途いただきます。</li>
+            <li>※ 助成金申請にかかる社会保険労務士の費用は別途かかります。</li>
+            <li>※ 人数・日数・内容に合わせてお見積りします。</li>
+          </ul>
+        </div>
+        <div class="bg-navy-900 p-6 text-white sm:p-8 reveal">
+          <p class="font-en italic text-gold-400">Subsidy</p>
+          <h3 class="mt-1 text-xl font-semibold">助成金の活用イメージ</h3>
+          <div class="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center">
+            <div class="border border-white/20 p-4"><p class="text-xs text-white/60">研修費用</p><p class="mt-1 font-serif text-2xl">100</p></div>
+            <span class="text-gold-400">→</span>
+            <div class="border border-gold-400 p-4"><p class="text-xs text-white/60">実質のご負担</p><p class="mt-1 font-serif text-2xl text-gold-400">約30</p></div>
+          </div>
+          <p class="mt-6 text-sm leading-relaxed text-white/75">研修費用のおよそ7割が助成金で戻る仕組みです。使える助成金や戻る金額は、会社の規模や条件によって変わります。くわしくはお問い合わせください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 研修の流れ -->
+  <section class="section">
+    <div class="container-x">
+      <SectionTitle en="Flow" title="研修の流れ" />
+      <ol class="mt-12 grid gap-px bg-black/10 md:grid-cols-5" data-stagger>
+        {flow.map((f, i) => (
+          <li class="bg-paper p-6">
+            <span class="font-en text-sm tracking-widest text-bronze-500">STEP {i + 1}</span>
+            <h3 class="mt-2 text-base font-semibold text-navy-900">{f.title}</h3>
+            <p class="mt-2 text-sm text-muted">{f.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 受講生の声 -->
+  <section id="voices" class="section bg-white">
+    <div class="container-x">
+      <SectionTitle en="Voices" title="研修を受けた方の声" lead="これまで講師を務めた企業研修・公開講座でいただいた声です（お名前は伏せて掲載しています）。" />
+      <ul class="mt-12 grid gap-6 md:grid-cols-3" data-stagger>
+        {organizerVoices.map((v) => (
+          <li class="flex flex-col bg-navy-900 p-6 text-white sm:p-7">
+            <p class="text-xs font-bold text-gold-400">研修を依頼した団体・会社の声</p>
+            <p class="mt-4 flex-1 text-sm leading-relaxed text-white/85">{v.text}</p>
+            <p class="mt-5 border-t border-white/15 pt-4 text-sm font-bold">{v.org}<span class="block text-xs font-normal text-white/60">{v.scope}</span></p>
+          </li>
+        ))}
+      </ul>
+      <ul class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-stagger>
+        {voices.map((v) => (
+          <li class="bg-paper p-6">
+            <p class="font-serif text-3xl leading-none text-gold-400" aria-hidden="true">“</p>
+            <p class="mt-1 text-sm leading-relaxed">{v.text}</p>
+            <p class="mt-4 text-xs font-bold text-muted">{v.role}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 公開研修 -->
+  <section class="section">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.5fr]">
+      <SectionTitle en="Open Seminar" title="公開研修のご案内" lead="まずは一人で体験してみたい方へ。どなたでも参加できる公開研修を開いています。" />
+      <div>{events.length ? <NewsList items={events} /> : <p class="text-muted">現在ご案内中の公開研修はありません。</p>}</div>
+    </div>
+  </section>
+
+  <!-- キャンセルポリシー -->
+  <section id="cancel" class="section !pt-0">
+    <div class="container-x max-w-3xl">
+      <h2 class="text-xl font-semibold text-navy-900">キャンセルポリシー</h2>
+      <!-- 【要確認】社団のキャンセルポリシーをもとに条件を決めたら、ここに表で載せる -->
+      <p class="mt-4 text-sm">企業研修のお申し込み後に、お客様のご都合で中止・延期される場合は、所定のキャンセル料をいただきます。くわしい条件は、お見積りの際に書面でご案内します。</p>
+      <p class="mt-4 text-xs text-muted">※ 公開研修のキャンセルについては、各イベントのご案内をご確認ください。</p>
+    </div>
+  </section>
+
+  <ContactCta />
+</Base>

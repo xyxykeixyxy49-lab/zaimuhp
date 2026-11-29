@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ContactCta from '../components/ContactCta.astro';
+import ServiceRest from '../components/ServiceRest.astro';
+
+// 【要確認】営業支援の具体的な中身は中川さんに確認中のたたき台
+const menus = [
+  { title: '数字から逆算した営業計画', body: '「いくら売れば、いくら残るのか」を数字で確かめ、目標と行動量を決めます。' },
+  { title: '伝え方・提案の整理', body: '自社の強みとお客様の悩みを整理し、相手に届く伝え方と提案の形をつくります。' },
+  { title: '紹介が生まれる関係づくり', body: '一度きりの取引で終わらせず、お客様が次のお客様を紹介したくなる関係を育てます。' },
+  { title: '振り返りと改善', body: '計画と実績を比べて、うまくいったこと・いかなかったことを一緒に振り返ります。' },
+];
+---
+<Base title="営業支援事業" description="数字の裏づけのある営業計画と、紹介が生まれる関係づくりで、売上を「たまたま」から「仕組み」へ。">
+  <PageHero en="Sales" title="営業支援事業" lead="売上を「たまたま」から「仕組み」へ。数字の裏づけのある営業計画と、紹介が生まれる関係づくりを、現場に寄り添ってお手伝いします。" photo="/photos/nakagawa-5450.jpg" photoPos="55% 40%" />
+
+  <section class="section bg-white">
+    <div class="container-x grid gap-12 md:grid-cols-[1fr_1fr] md:items-center">
+      <div class="aspect-[4/3] overflow-hidden md:order-2" data-img-reveal>
+        <img src="/photos/nakagawa-5349.jpg" alt="" class="h-full w-full object-cover object-[50%_30%]" loading="lazy" />
+      </div>
+      <SectionTitle en="Why" title="営業も、数字と信頼でつくる。" lead="がんばっているのに成果が安定しない。担当者によって売上に大きな差がある。そんなときは、営業を「人まかせ」から「仕組み」に変える好機です。財務の視点を持つ私たちだからこそ、利益につながる営業を一緒に考えます。" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-x">
+      <SectionTitle en="Menu" title="ご支援の内容" />
+      <ol class="mt-12 grid gap-6 md:grid-cols-2" data-stagger>
+        {menus.map((m, i) => (
+          <li class="card flex gap-5">
+            <span class="font-en text-4xl leading-none text-gold-400">0{i + 1}</span>
+            <span>
+              <h3 class="text-lg font-semibold text-navy-900">{m.title}</h3>
+              <p class="mt-2 text-sm text-muted">{m.body}</p>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-10 text-sm text-muted reveal">料金は、ご支援の内容と期間に合わせてお見積りします。研修（未来経営ラボ）と組み合わせたご提案も可能です。</p>
+    </div>
+  </section>
+
+  <ServiceRest current="/sales/" />
+  <ContactCta />
+</Base>

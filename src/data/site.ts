@@ -1,48 +1,67 @@
-// 団体の基本情報・ナビゲーション。文言を変えるときはまずここを編集する。
+// 会社の基本情報・メニュー。文言を変えるときはまずここを編集する。
+// 【要確認】の付いた項目は、中川さんに確認が取れたら差し替える（GitHub issue #15）。
 export const site = {
-  name: '未来会計の夜明け',
-  nameKana: 'みらいかいけいのよあけ',
-  tagline: '戦略MG®※で、経営と数字が「わかる」に変わる。',
+  name: 'compassion consulting株式会社',
+  nameKana: 'コンパッションコンサルティング',
+  nameEn: 'compassion consulting Inc.',
+  shortName: 'compassion consulting',
+  motto: '利よりも、義を。',
+  mottoEn: 'Righteousness over profit.',
   description:
-    '経営者・研修担当者・税理士・会計士・個人事業主のための、戦略MG®を活用した体験型の経営・財務研修。東京・大阪・名古屋・宇都宮で開催。',
-  // 以下は正式決定後に差し替える
-  email: 'info@example.com',
-  tel: '00-0000-0000',
-  address: '〒000-0000 （所在地準備中）',
-  representative: '（代表者名）',
+    'compassion consulting株式会社（コンパッションコンサルティング）は、「利よりも、義を。」を信条に、経営シミュレーション研修「未来経営ラボ」、伴走型の財務支援、営業支援で、経営者と組織の判断を支える会社です。',
+  representative: '中川 達也',
+  representativeTitle: '代表取締役',
   founded: '2026年',
-  venues: ['東京', '大阪', '名古屋', '宇都宮'] as const,
+  // 【要確認】郵便番号がドメイン登録（185-0032 日吉町）と旧サイト（185-0012）で食い違うため、確認が取れるまで市区までにとどめる
+  address: '東京都国分寺市',
+  email: 'nakagawa@compassion-c.com',
+  tel: '080-1122-7217',
+  business: ['研修事業（経営シミュレーション研修「未来経営ラボ」）', '財務支援（伴走型支援）事業', '営業支援事業', '各種セミナーの開催'],
 };
 
-export const trademarkNote = '※「戦略MG®」は、株式会社戦略MG研究所の登録商標です。';
+// 3つの事業。トップ・メニュー・各ページで共通に使う
+export const services = [
+  {
+    href: '/training/',
+    no: '01',
+    en: 'Training',
+    label: '研修事業',
+    name: '未来経営ラボ',
+    lead: '経営シミュレーション研修で、会社の数字と意思決定のつながりを体で覚える。助成金の活用までまとめてご案内します。',
+    photo: '/photos/nakagawa-5259.jpg',
+  },
+  {
+    href: '/finance/',
+    no: '02',
+    en: 'Finance',
+    label: '財務支援事業',
+    name: '伴走型の財務支援',
+    lead: 'お金の流れを見える化し、固定費・税・資金繰りを整える。数字にもとづく判断を、経営者のそばで支えます。',
+    photo: '/photos/nakagawa-5444.jpg',
+  },
+  {
+    href: '/sales/',
+    no: '03',
+    en: 'Sales',
+    label: '営業支援事業',
+    name: '営業の仕組みづくり',
+    lead: '数字の裏づけのある営業計画と、紹介が生まれる関係づくり。売上を「たまたま」から「仕組み」へ。',
+    photo: '/photos/nakagawa-5450.jpg',
+  },
+] as const;
 
 export const nav = [
-  { href: '/about/', label: '私たちについて' },
-  { href: '/program/', label: '研修プログラム' },
-  { href: '/seminars/', label: 'セミナー日程' },
-  { href: '/corporate/', label: '法人研修' },
-  { href: '/trainers/', label: '講師紹介' },
-  { href: '/voices/', label: '受講者の声' },
-  { href: '/faq/', label: 'よくある質問' },
-  { href: '/news/', label: 'お知らせ' },
+  ...services.map((s) => ({ href: s.href, label: s.label })),
+  { href: '/company/', label: '会社概要' },
+  { href: '/news/', label: 'お知らせ・イベント' },
 ];
 
 export const footerNav = [
+  { href: '/', label: 'トップ' },
   ...nav,
-  { href: '/apply/', label: 'セミナー申込' },
-  { href: '/document/', label: '資料請求' },
   { href: '/contact/', label: 'お問い合わせ' },
   { href: '/privacy/', label: 'プライバシーポリシー' },
-  { href: '/tokushoho/', label: '特定商取引法に基づく表記' },
 ];
 
-export const audiences = ['経営者', '研修担当者', '税理士', '公認会計士', '個人事業主', '会社員', 'その他'] as const;
-
-// Notion データソースID（秘密情報ではない）。DBを作り直したらここを更新する。
-export const notionIds = {
-  seminars: 'f45032ea-0c8b-4835-a724-a1b7eb5c5cc3',
-  contacts: '6bf8839d-9b78-4977-b105-8454e2164519',
-  activities: '164d919b-3cb2-4f1c-87d8-0dbd523f4c77',
-};
-
-export const documents = ['研修案内パンフレット', '法人研修の料金表', 'セミナー日程表'] as const;
+// お問い合わせの種類（フォームとメールの件名で使う）
+export const contactTopics = ['研修（未来経営ラボ）について', '財務支援について', '営業支援について', '公開研修・イベントについて', 'その他'] as const;

@@ -126,8 +126,8 @@ function init() {
 
   // 画像を幕が開くように表示
   document.querySelectorAll<HTMLElement>('[data-img-reveal]').forEach((el) => {
-    gsap.fromTo(el, { clipPath: 'inset(12% 12% 12% 12% round 24px)', opacity: 0.4 }, {
-      clipPath: 'inset(0% 0% 0% 0% round 24px)', opacity: 1, duration: 1.4, ease: 'power3.out',
+    gsap.fromTo(el, { clipPath: 'inset(12% 12% 12% 12% round 0px)', opacity: 0.4 }, {
+      clipPath: 'inset(0% 0% 0% 0% round 0px)', opacity: 1, duration: 1.4, ease: 'power3.out',
       scrollTrigger: { trigger: el, start: 'top 85%' },
     });
   });
