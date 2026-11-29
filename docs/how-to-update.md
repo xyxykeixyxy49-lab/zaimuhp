@@ -36,9 +36,9 @@ Cloudflare の設定（環境変数）で変えます。コードの変更はい
 
 | 設定名 | 中身 |
 |---|---|
-| `ADMIN_EMAIL` | 通知を受け取るメールアドレス。**カンマ区切りで複数人**に送れます（例：`a@example.com, b@example.com`）。未設定なら会社のメールアドレスに送ります |
+| `ADMIN_EMAIL` | 通知を受け取るメールアドレス。**カンマ区切りで複数人**に送れます（例：`a@example.com, b@example.com`）。未設定なら会社のメールアドレス（nakagawa@compassion-c.com）に送ります。メールが実際に届くのは `PUBLIC_SITE_MODE=production` のときだけです |
 | `RESEND_API_KEY` / `MAIL_FROM` | メール送信サービス（Resend）の設定 |
-| `PUBLIC_LINE_ADD_FRIEND_URL` | 公式LINEの友だち追加URL。入れるとLINEボタンが出ます |
+| `PUBLIC_LINE_ADD_FRIEND_URL` | 公式LINEの友だち追加URL。入れると、右上メニュー・フッター・お問い合わせ欄にLINEのボタンが出ます（未設定のあいだはメニューに「公式LINE（準備中）」と出ます） |
 | `PUBLIC_SITE_MODE` | `review`（確認用：検索に出さない・フォームはテスト送信）／`production`（一般公開） |
 
 ## 写真
