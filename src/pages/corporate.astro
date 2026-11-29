@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import FormShell from '../components/FormShell.astro';
 import PersonFields from '../components/PersonFields.astro';
-import { corporatePlans } from '../data/content';
+import { corporatePlans, organizerVoices } from '../data/content';
 ---
 <Base title="法人研修・出張研修" description="戦略MGを活用した企業向け研修。新入社員から管理職、経営者まで、目的に合わせて貴社で実施します。">
   <PageHero en="Corporate Training" title="法人研修・出張研修" lead="貴社の会議室や研修施設で、目的と人数に合わせた戦略MG研修を実施します。" />
@@ -30,6 +30,23 @@ import { corporatePlans } from '../data/content';
           <div class="rounded-2xl bg-night-900 p-6 text-white"><p class="font-display text-lg font-bold text-dawn-300">{t}</p><p class="mt-2 text-sm text-white/80">{b}</p></div>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container-x">
+      <div class="text-center"><p class="eyebrow">Voices</p><h2 class="h-section">研修を主催した団体・企業の声</h2><p class="lead">業界団体・経営者団体・企業の社員研修として、これまでに実施した研修の声です。</p></div>
+      <div class="mt-10 grid gap-5 lg:grid-cols-3" data-stagger>
+        {organizerVoices.map((o) => (
+          <figure class="card flex flex-col">
+            <p class="text-xs font-bold text-dawn-600">{o.scope}</p>
+            <p class="mt-1 text-lg font-bold text-night-900">{o.org}</p>
+            <p class="mt-2 rounded-lg bg-dawn-50 px-3 py-2 text-sm text-dawn-600">{o.point}</p>
+            <blockquote class="mt-4 flex-1 text-sm">“{o.text}”</blockquote>
+          </figure>
+        ))}
+      </div>
+      <p class="mt-4 text-center text-xs text-muted">※団体名・企業名は伏せて掲載しています。<a href="/voices/" class="font-bold text-dawn-600">受講者の声をもっと見る →</a></p>
     </div>
   </section>
 
