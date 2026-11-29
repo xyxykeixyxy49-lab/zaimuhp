@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import SeminarCard from '../components/SeminarCard.astro';
-import { faqs, flow, mvv, programs, voices } from '../data/content';
+import { faqs, flow, mvv, programs, surveyStats, voices } from '../data/content';
 import { site } from '../data/site';
 import { listSeminars } from '../lib/seminars';
 
@@ -240,15 +240,15 @@ const audiences = [
         <div>
           <p class="eyebrow !text-dawn-300">Voices</p>
           <h2 class="mt-2 text-2xl sm:text-3xl font-bold">受講者の声</h2>
-          <p class="mt-2 text-xs text-white/50">※掲載イメージです。実際の受講者アンケートが集まり次第差し替えます。</p>
+          <p class="mt-2 text-sm text-white/70">公開講座の受講者アンケートでは、{surveyStats.total}人中{surveyStats.recommend}人が「おすすめしたい」と回答しています。</p>
         </div>
         <a href="/voices/" class="text-sm font-bold text-dawn-300">もっと見る →</a>
       </div>
       <div class="mt-10 grid gap-5 md:grid-cols-3">
-        {voices.slice(0, 3).map((v) => (
+        {voices.filter((v) => v.featured).map((v) => (
           <figure class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10 reveal">
             <blockquote class="text-white/90">“{v.text}”</blockquote>
-            <figcaption class="mt-4 text-sm text-dawn-300">{v.role}（{v.area}）</figcaption>
+            <figcaption class="mt-4 text-sm text-dawn-300">{v.role}{v.area && `（${v.area}会場）`}</figcaption>
           </figure>
         ))}
       </div>
