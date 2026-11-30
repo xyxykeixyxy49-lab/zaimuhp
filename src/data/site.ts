@@ -29,7 +29,7 @@ export const services = [
     name: '未来経営ラボ',
     lead: '経営シミュレーション研修で、会社の数字と意思決定のつながりを体で覚える。助成金の活用までまとめてご案内します。',
     photo: '/photos/ai-training.jpg',
-    photoAi: true, // AI生成の画像。表示するときは「イメージ（AI生成）」を添える
+    photoAi: true, // AI生成の画像。近くに小さく「※写真はイメージです」を添える（PhotoNote）
   },
   {
     href: '/finance/',

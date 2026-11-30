@@ -1,6 +1,6 @@
 ---
 // 下層ページの見出し。写真があれば右側（スマホでは上）に大きく出す
-import AiNote from './AiNote.astro';
+import PhotoNote from './PhotoNote.astro';
 interface Props { en: string; title: string; lead?: string; photo?: string; photoPos?: string; photoAi?: boolean; crumbs?: { href: string; label: string }[] }
 const { en, title, lead, photo, photoPos = 'center', photoAi = false, crumbs = [] } = Astro.props;
 ---
@@ -20,9 +20,11 @@ const { en, title, lead, photo, photoPos = 'center', photoAi = false, crumbs = [
       {lead && <p class="mt-6 max-w-xl text-muted reveal">{lead}</p>}
     </div>
     {photo && (
-      <div class="relative order-1 -mx-4 aspect-[16/10] overflow-hidden sm:mx-0 md:order-2" data-img-reveal>
-        <img src={photo} alt="" class="h-full w-full object-cover" style={`object-position:${photoPos}`} loading="eager" />
-        {photoAi && <AiNote />}
+      <div class="order-1 -mx-4 sm:mx-0 md:order-2">
+        <div class="aspect-[16/10] overflow-hidden" data-img-reveal>
+          <img src={photo} alt="" class="h-full w-full object-cover" style={`object-position:${photoPos}`} loading="eager" />
+        </div>
+        {photoAi && <PhotoNote class="mt-1.5 px-4 text-right sm:px-0" />}
       </div>
     )}
   </div>
