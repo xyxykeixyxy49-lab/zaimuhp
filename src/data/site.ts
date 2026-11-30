@@ -19,6 +19,9 @@ export const site = {
   business: ['研修事業（経営シミュレーション研修「未来経営ラボ」）', '財務支援（伴走型支援）事業', '営業支援事業', '各種セミナーの開催'],
 };
 
+// 「大切にしていること」の背景写真（トップ・会社概要で共通。差し替えはここだけ）
+export const valuesBgPhoto = '/photos/building-exterior.jpg';
+
 // 3つの事業。トップ・メニュー・各ページで共通に使う
 export const services = [
   {
