@@ -102,14 +102,14 @@ const flow = [
     </div>
   </section>
 
-  <!-- 受講生の声 -->
+  <!-- 研修参加者の声 -->
   <section id="voices" class="section bg-white">
     <div class="container-x">
-      <SectionTitle en="Voices" title="研修を受けた方の声" lead="これまで講師を務めた企業研修・公開講座でいただいた声です（お名前は伏せて掲載しています）。" />
+      <SectionTitle en="Voices" title="研修参加者の声" lead="これまで講師を務めた企業研修・公開講座で、参加された方や研修をご依頼いただいた団体・会社からいただいた声です（お名前は伏せて掲載しています）。" />
       <ul class="mt-12 grid gap-6 md:grid-cols-3" data-stagger>
         {organizerVoices.map((v) => (
           <li class="flex flex-col bg-navy-900 p-6 text-white sm:p-7">
-            <p class="text-xs font-bold text-gold-400">研修を依頼した団体・会社の声</p>
+            <p class="text-xs font-bold text-gold-400">研修をご依頼いただいた団体・会社の声</p>
             <p class="mt-4 flex-1 text-sm leading-relaxed text-white/85">{v.text}</p>
             <p class="mt-5 border-t border-white/15 pt-4 text-sm font-bold">{v.org}<span class="block text-xs font-normal text-white/60">{v.scope}</span></p>
           </li>
@@ -117,10 +117,9 @@ const flow = [
       </ul>
       <ul class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-stagger>
         {voices.map((v) => (
-          <li class="bg-paper p-6">
-            <p class="font-serif text-3xl leading-none text-gold-400" aria-hidden="true">“</p>
-            <p class="mt-1 text-sm leading-relaxed">{v.text}</p>
-            <p class="mt-4 text-xs font-bold text-muted">{v.role}</p>
+          <li class="border-l-2 border-gold-400 bg-paper p-6">
+            <p class="text-xs font-bold text-bronze-500">{v.role}</p>
+            <p class="mt-3 text-sm leading-relaxed">{v.text}</p>
           </li>
         ))}
       </ul>
