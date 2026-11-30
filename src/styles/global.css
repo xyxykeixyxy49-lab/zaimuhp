@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-  --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
-  --font-en: "Cormorant Garamond", "Times New Roman", serif;
+  /* 文字はゴシック体で統一（手本サイトと同じく、英数字は Helvetica、日本語は游ゴシック Medium を優先） */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, "Yu Gothic Medium", "游ゴシック Medium", YuGothic, "Yu Gothic", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  --font-serif: var(--font-sans); /* 見出しもゴシック体 */
+  --font-mincho: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; /* トップの合言葉だけに使う */
+  --font-en: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-logo: "Cormorant Garamond", "Times New Roman", serif; /* ロゴの社名だけ */
 
   /* 会社ロゴの4色（濃紺・青・オレンジ・ブロンズ）を主に、旧サイトの黒・オフホワイト・金色を添える */
   --color-navy-950: #14142b;
@@ -35,7 +38,7 @@
 
 @utility container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
 @utility section { @apply py-20 sm:py-28; }
-@utility eyebrow { @apply font-en italic text-base sm:text-lg tracking-[0.12em] text-bronze-500; }
+@utility eyebrow { @apply font-en text-xs sm:text-[13px] font-bold uppercase tracking-[0.2em] text-bronze-500; }
 @utility h-section { @apply mt-1 text-2xl sm:text-[2rem] font-semibold text-navy-900; }
 @utility lead { @apply mt-5 text-muted; }
 @utility btn { @apply inline-flex items-center justify-center gap-3 px-7 py-3.5 text-sm font-bold tracking-wider transition-all duration-300; }
