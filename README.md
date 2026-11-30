@@ -12,7 +12,7 @@ compassion consulting株式会社（コンパッションコンサルティン�
 | Notion「コンパッションコンサルティング株式会社」→「ホームページ作成」 | 打ち合わせ記録・決定事項 |
 | Google Drive「プロの写真」（中川さん提供） | 写真素材 |
 
-公開先：Cloudflare Workers（zaimuhp.xyxykeixyxy49.workers.dev）。更新のしかたは [docs/how-to-update.md](docs/how-to-update.md)。
+公開先：Cloudflare Workers。本番の住所は https://compassion-c.com（www付きは転送）、確認用は zaimuhp.xyxykeixyxy49.workers.dev。更新のしかたは [docs/how-to-update.md](docs/how-to-update.md)。
 
 ## ページ構成
 
