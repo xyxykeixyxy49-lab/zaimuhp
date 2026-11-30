@@ -28,7 +28,8 @@ export const services = [
     label: '研修事業',
     name: '未来経営ラボ',
     lead: '経営シミュレーション研修で、会社の数字と意思決定のつながりを体で覚える。助成金の活用までまとめてご案内します。',
-    photo: '/photos/nakagawa-5259.jpg',
+    photo: '/photos/ai-training.jpg',
+    photoAi: true, // AI生成の画像。表示するときは「イメージ（AI生成）」を添える
   },
   {
     href: '/finance/',
@@ -37,7 +38,8 @@ export const services = [
     label: '財務支援事業',
     name: '伴走型の財務支援',
     lead: 'お金の流れを見える化し、固定費・税・資金繰りを整える。数字にもとづく判断を、経営者のそばで支えます。',
-    photo: '/photos/nakagawa-5444.jpg',
+    photo: '/photos/ai-finance.jpg',
+    photoAi: true,
   },
   {
     href: '/sales/',
@@ -46,7 +48,8 @@ export const services = [
     label: '営業支援事業',
     name: '営業の仕組みづくり',
     lead: '数字の裏づけのある営業計画と、紹介が生まれる関係づくり。売上を「たまたま」から「仕組み」へ。',
-    photo: '/photos/nakagawa-5450.jpg',
+    photo: '/photos/ai-sales.jpg',
+    photoAi: true,
   },
 ] as const;
 

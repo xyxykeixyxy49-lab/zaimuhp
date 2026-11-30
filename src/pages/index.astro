@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import ContactCta from '../components/ContactCta.astro';
 import NewsList from '../components/NewsList.astro';
+import AiNote from '../components/AiNote.astro';
 import { services, site } from '../data/site';
 import { values, mission, vision } from '../data/company';
 
@@ -34,10 +35,10 @@ const tiles = [
     </div>
     <div class="relative container-x flex h-full items-end pb-14 md:items-center md:pb-0" data-hero-content>
       <div class="flex items-start gap-6 sm:gap-10">
-        <h1 class="tate font-serif text-[2rem] font-semibold leading-none sm:text-[3.4rem]" aria-label={site.motto}>利よりも、義を。</h1>
+        <h1 class="tate font-mincho text-[2rem] font-semibold leading-none sm:text-[3.4rem]" aria-label={site.motto}>利よりも、義を。</h1>
         <div class="pt-2">
-          <p class="hidden font-en italic text-lg tracking-[0.12em] text-gold-400 sm:block sm:text-xl">{site.mottoEn}</p>
-          <p class="font-serif text-lg leading-loose sm:mt-6 sm:text-2xl">「人の為に動いた人」と<br />言われること。</p>
+          <p class="hidden font-en text-lg tracking-[0.12em] text-gold-400 sm:block sm:text-xl">{site.mottoEn}</p>
+          <p class="font-mincho text-lg leading-loose sm:mt-6 sm:text-2xl">「人の為に動いた人」と<br />言われること。</p>
           <p class="mt-6 hidden max-w-sm text-sm leading-relaxed text-white/80 sm:block">研修・財務・営業の3つの力で、<br class="sm:hidden" />経営者と組織の判断を支えます。</p>
           <a href="#services" class="btn-ghost mt-8 !px-6 !py-3 text-xs">事業を見る</a>
         </div>
@@ -60,12 +61,12 @@ const tiles = [
       </div>
       <dl class="grid gap-px bg-black/10" data-stagger>
         <div class="bg-white py-8 sm:px-8">
-          <dt class="font-en italic text-bronze-500">Mission</dt>
+          <dt class="font-en text-bronze-500">Mission</dt>
           <dd class="mt-2 font-serif text-xl font-semibold leading-relaxed text-navy-900">{mission.title}</dd>
           <dd class="mt-3 text-sm text-muted">{mission.body}</dd>
         </div>
         <div class="bg-white py-8 sm:px-8">
-          <dt class="font-en italic text-bronze-500">Vision</dt>
+          <dt class="font-en text-bronze-500">Vision</dt>
           <dd class="mt-2 font-serif text-xl font-semibold leading-relaxed text-navy-900">{vision.title}</dd>
           <dd class="mt-3 text-sm text-muted">{vision.body}</dd>
         </div>
@@ -108,13 +109,14 @@ const tiles = [
         {services.map((s) => (
           <li>
             <a href={s.href} class="group block h-full bg-paper">
-              <div class="zoom-hover aspect-[4/3] overflow-hidden">
+              <div class="zoom-hover relative aspect-[4/3] overflow-hidden">
                 <img src={s.photo} alt="" class="h-full w-full object-cover" loading="lazy" />
+                {s.photoAi && <AiNote />}
               </div>
               <div class="p-6 sm:p-7">
                 <p class="flex items-baseline gap-3">
                   <span class="font-en text-3xl text-gold-400">{s.no}</span>
-                  <span class="font-en italic text-bronze-500">{s.en}</span>
+                  <span class="font-en text-bronze-500">{s.en}</span>
                 </p>
                 <h3 class="mt-2 text-xl font-semibold text-navy-900">{s.label}</h3>
                 <p class="text-sm font-bold text-blue-600">{s.name}</p>
@@ -135,7 +137,7 @@ const tiles = [
       <ol class="mt-14 grid gap-px bg-white/15 md:grid-cols-3" data-stagger>
         {values.map((v) => (
           <li class="bg-navy-900 py-8 md:px-8">
-            <p class="flex items-baseline gap-3"><span class="font-en text-4xl text-gold-400">{v.no}</span><span class="font-en italic text-white/60">{v.en}</span></p>
+            <p class="flex items-baseline gap-3"><span class="font-en text-4xl text-gold-400">{v.no}</span><span class="font-en text-white/60">{v.en}</span></p>
             <h3 class="mt-3 text-xl font-semibold">{v.title}</h3>
             <p class="mt-3 text-sm leading-relaxed text-white/75">{v.body}</p>
           </li>
@@ -167,7 +169,7 @@ const tiles = [
         {tiles.map((t) => (
           <li class="bg-paper">
             <a href={t.href} class="group flex h-full flex-col justify-between gap-6 p-5 transition hover:bg-white sm:p-8">
-              <span class="font-en italic text-sm text-bronze-500 sm:text-base">{t.en}</span>
+              <span class="font-en text-sm text-bronze-500 sm:text-base">{t.en}</span>
               <span class="flex items-center justify-between gap-2 font-serif text-base font-semibold text-navy-900 sm:text-lg">{t.label}<span class="text-gold-400 transition-transform group-hover:translate-x-1">→</span></span>
             </a>
           </li>

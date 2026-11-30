@@ -1,6 +1,7 @@
 ---
 // 事業ページの下部：ほかの事業への案内
 import { services } from '../data/site';
+import AiNote from './AiNote.astro';
 interface Props { current: string }
 const { current } = Astro.props;
 ---
@@ -11,9 +12,9 @@ const { current } = Astro.props;
       {services.filter((s) => s.href !== current).map((s) => (
         <li>
           <a href={s.href} class="group grid grid-cols-[120px_1fr] items-center gap-5 bg-paper sm:grid-cols-[180px_1fr]">
-            <span class="zoom-hover block aspect-square overflow-hidden"><img src={s.photo} alt="" class="h-full w-full object-cover" loading="lazy" /></span>
+            <span class="zoom-hover relative block aspect-square overflow-hidden"><img src={s.photo} alt="" class="h-full w-full object-cover" loading="lazy" />{s.photoAi && <AiNote />}</span>
             <span class="pr-4">
-              <span class="font-en italic text-bronze-500">{s.no} {s.en}</span>
+              <span class="font-en text-bronze-500">{s.no} {s.en}</span>
               <span class="mt-1 block font-serif text-lg font-semibold text-navy-900 group-hover:text-blue-600">{s.label}</span>
               <span class="block text-sm text-muted">{s.name}</span>
             </span>

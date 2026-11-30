@@ -29,7 +29,7 @@ const steps = [
 ];
 ---
 <Base title="財務支援事業" description="伴走型の財務支援。会社と経営者のお金の流れを見える化し、固定費・税・資金繰りを整え、数字にもとづく判断を経営者のそばで支えます。">
-  <PageHero en="Finance" title="財務支援事業" lead="会社のお金の流れを見える化し、数字にもとづいて判断できる状態をつくる。決算のときだけでなく、毎月そばで支える「伴走型」の財務支援です。" photo="/photos/nakagawa-5444.jpg" photoPos="60% 40%" />
+  <PageHero en="Finance" title="財務支援事業" lead="会社のお金の流れを見える化し、数字にもとづいて判断できる状態をつくる。決算のときだけでなく、毎月そばで支える「伴走型」の財務支援です。" photo="/photos/ai-finance.jpg" photoPos="center" photoAi />
 
   <section class="section bg-white">
     <div class="container-x grid gap-12 md:grid-cols-[1fr_1fr] md:items-center">
@@ -46,7 +46,7 @@ const steps = [
       <div class="mt-12 grid gap-6 lg:grid-cols-3" data-stagger>
         {menus.map((m) => (
           <div class="card">
-            <p class="font-en italic text-bronze-500">{m.en}</p>
+            <p class="font-en text-bronze-500">{m.en}</p>
             <h3 class="mt-1 text-xl font-semibold text-navy-900">{m.title}</h3>
             <ul class="mt-5 grid gap-2 text-sm">
               {m.items.map((it) => <li class="flex gap-3"><span class="mt-2.5 size-1.5 shrink-0 bg-blue-600"></span>{it}</li>)}
