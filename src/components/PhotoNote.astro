@@ -1,0 +1,6 @@
+---
+// AIで作った写真に添える、控えめな注意書き
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<p class:list={['text-[10px] leading-relaxed tracking-wider text-muted/80', cls]}>※写真はイメージです</p>
