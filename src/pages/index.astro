@@ -27,13 +27,13 @@ const tiles = [
 <Base>
   <!-- ヒーロー：写真がゆっくり切り替わり、縦書きの合言葉を重ねる -->
   <section class="relative h-[calc(100svh-72px)] min-h-[560px] max-h-[880px] overflow-hidden bg-navy-900 text-white" data-hero>
-    <div class="absolute inset-0 md:left-[32%]" data-hero-media aria-hidden="true">
+    <div class="absolute inset-0 overflow-hidden md:left-[32%]" data-hero-media aria-hidden="true">
       {heroPhotos.map((p, i) => (
         <div class="hero-slide"><img src={p.src} alt="" style={`--pos:${p.pos};--pos-sp:${p.sp}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} /></div>
       ))}
-      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/45 via-45% to-transparent md:bg-gradient-to-r md:from-navy-900 md:via-navy-900/20 md:via-25%"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/60 via-50% to-navy-950/10 md:bg-gradient-to-r md:from-navy-900 md:via-navy-900/75 md:via-30% md:to-navy-900/0 md:to-70%"></div>
     </div>
-    <div class="relative container-x flex h-full items-end pb-14 md:items-center md:pb-0" data-hero-content>
+    <div class="hero-copy relative container-x flex h-full items-end pb-14 md:items-center md:pb-0" data-hero-content>
       <div class="flex items-start gap-6 sm:gap-10">
         <h1 class="tate font-mincho text-[2rem] font-semibold leading-none sm:text-[3.4rem]" aria-label={site.motto}>利よりも、義を。</h1>
         <div class="pt-2">
@@ -74,9 +74,14 @@ const tiles = [
     </div>
   </section>
 
-  <!-- お知らせ・イベント -->
-  <section class="section">
-    <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.5fr]">
+  <!-- お知らせ・イベント（背景に大きな「NEWS」がゆっくり流れる） -->
+  <section class="section relative overflow-hidden">
+    <div class="bg-word marquee pointer-events-none absolute inset-x-0 top-6 select-none sm:top-4" aria-hidden="true">
+      <div class="marquee__track marquee__track--slow">
+        {Array.from({ length: 6 }).map(() => <span>NEWS</span>)}
+      </div>
+    </div>
+    <div class="relative container-x grid gap-12 lg:grid-cols-[1fr_1.5fr]">
       <div>
         <SectionTitle en="News & Events" title="お知らせ・イベント" lead="公開研修やセミナーの日程、会社からのお知らせを掲載します。" />
         <a href="/news/" class="btn-outline mt-8 reveal">一覧を見る</a>
@@ -131,12 +136,18 @@ const tiles = [
   </section>
 
   <!-- 大切にしていること -->
-  <section class="section bg-navy-900 text-white">
-    <div class="container-x">
+  <section class="section relative overflow-hidden bg-navy-900 text-white">
+    <div class="absolute inset-0" aria-hidden="true">
+      <div class="absolute -inset-y-[15%] inset-x-0" data-parallax="0.25">
+        <img src="/photos/building-exterior.jpg" alt="" class="bg-drift h-full w-full object-cover" loading="lazy" />
+      </div>
+      <div class="absolute inset-0 bg-navy-900/85"></div>
+    </div>
+    <div class="relative container-x">
       <SectionTitle en="Our Values" title="私たちが大切にしていること" light />
       <ol class="mt-14 grid gap-px bg-white/15 md:grid-cols-3" data-stagger>
         {values.map((v) => (
-          <li class="bg-navy-900 py-8 md:px-8">
+          <li class="bg-navy-900/80 py-8 backdrop-blur-[2px] md:px-8">
             <p class="flex items-baseline gap-3"><span class="font-en text-4xl text-gold-400">{v.no}</span><span class="font-en text-white/60">{v.en}</span></p>
             <h3 class="mt-3 text-xl font-semibold">{v.title}</h3>
             <p class="mt-3 text-sm leading-relaxed text-white/75">{v.body}</p>
