@@ -44,5 +44,7 @@ Cloudflare の設定（環境変数）で変えます。コードの変更はい
 ## 写真
 `public/photos/` にあります（中川さん提供のプロ撮影写真。実際の写真なので「AI生成」の表示は不要）。AIで作った画像を使うときは、画像の近くに小さく「※写真はイメージです」と添えてください（`src/components/PhotoNote.astro`。事業の写真は `src/data/site.ts` の `photoAi: true` で自動的に出ます）。
 
+「大切にしていること」の背景（`tokyo-skyline.jpg`）だけは Unsplash の無料写真です（Unsplashライセンス：商用利用可・クレジット表記不要。出典 https://unsplash.com/photos/2WHTac8jVA8 ）。差し替えは `src/data/site.ts` の `valuesBgPhoto` を変えるだけで、トップと会社概要の両方が変わります。
+
 ## 表記ルール
 「MG」という名前は使いません（研修は「経営シミュレーション研修」、サービス名は「未来経営ラボ」）。`npm run build` のときに自動でチェックされ、見つかるとビルドが止まります。

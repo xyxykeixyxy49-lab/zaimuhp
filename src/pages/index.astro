@@ -5,7 +5,8 @@ import SectionTitle from '../components/SectionTitle.astro';
 import ContactCta from '../components/ContactCta.astro';
 import NewsList from '../components/NewsList.astro';
 import PhotoNote from '../components/PhotoNote.astro';
-import { services, site } from '../data/site';
+import { services, site, valuesBgPhoto } from '../data/site';
+import SlideBg from '../components/SlideBg.astro';
 import { values, mission, vision } from '../data/company';
 
 const news = (await getCollection('news', (n) => !n.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -33,6 +34,8 @@ const tiles = [
       ))}
       <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/60 via-50% to-navy-950/10 md:bg-gradient-to-r md:from-navy-900 md:via-navy-900/75 md:via-30% md:to-navy-900/0 md:to-70%"></div>
     </div>
+    <!-- 写真の左端は動き（拡大・フェード）で細い線が出ることがあるため、動かない紺の帯でいつも覆う -->
+    <div class="pointer-events-none absolute inset-y-0 left-0 hidden w-[36%] bg-gradient-to-r from-navy-900 from-85% to-navy-900/0 md:block" aria-hidden="true"></div>
     <div class="hero-copy relative container-x flex h-full items-end pb-14 md:items-center md:pb-0" data-hero-content>
       <div class="flex items-start gap-6 sm:gap-10">
         <h1 class="tate font-mincho text-[2rem] font-semibold leading-none sm:text-[3.4rem]" aria-label={site.motto}>利よりも、義を。</h1>
@@ -137,12 +140,7 @@ const tiles = [
 
   <!-- 大切にしていること -->
   <section class="section relative overflow-hidden bg-navy-900 text-white">
-    <div class="absolute inset-0" aria-hidden="true">
-      <div class="absolute -inset-y-[15%] inset-x-0" data-parallax="0.25">
-        <img src="/photos/building-exterior.jpg" alt="" class="bg-drift h-full w-full object-cover" loading="lazy" />
-      </div>
-      <div class="absolute inset-0 bg-navy-900/85"></div>
-    </div>
+    <SlideBg photo={valuesBgPhoto} />
     <div class="relative container-x">
       <SectionTitle en="Our Values" title="私たちが大切にしていること" light />
       <ol class="mt-14 grid gap-px bg-white/15 md:grid-cols-3" data-stagger>
