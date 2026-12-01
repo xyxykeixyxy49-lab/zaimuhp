@@ -1,9 +1,21 @@
 ---
 // 下層ページの見出し。写真があれば右側（スマホでは上）に大きく出す
 import PhotoNote from './PhotoNote.astro';
-interface Props { en: string; title: string; lead?: string; photo?: string; photoPos?: string; photoAi?: boolean; crumbs?: { href: string; label: string }[] }
-const { en, title, lead, photo, photoPos = 'center', photoAi = false, crumbs = [] } = Astro.props;
+interface Props { en: string; title: string; lead?: string; photo?: string; photoPos?: string; photoAi?: boolean; photoAlt?: string; crumbs?: { href: string; label: string }[] }
+const { en, title, lead, photo, photoPos = 'center', photoAi = false, photoAlt = '', crumbs = [] } = Astro.props;
+// 検索結果に「トップ › お知らせ › …」の道筋を出すための情報（パンくずと同じ内容）
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ href: '/', label: 'トップ' }, ...crumbs, { href: Astro.url.pathname, label: title }].map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: new URL(c.href, Astro.site).toString(),
+  })),
+};
 ---
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
 <section class="relative overflow-hidden bg-white">
   <div class:list={['container-x grid items-center gap-8', photo ? 'py-10 md:grid-cols-[1fr_1.1fr] md:py-16' : 'py-14 sm:py-20']}>
     <div class:list={[photo && 'order-2 md:order-1']}>
@@ -22,7 +34,7 @@ const { en, title, lead, photo, photoPos = 'center', photoAi = false, crumbs = [
     {photo && (
       <div class="order-1 -mx-4 sm:mx-0 md:order-2">
         <div class="aspect-[16/10] overflow-hidden" data-img-reveal>
-          <img src={photo} alt="" class="h-full w-full object-cover" style={`object-position:${photoPos}`} loading="eager" />
+          <img src={photo} alt={photoAlt} class="h-full w-full object-cover" style={`object-position:${photoPos}`} loading="eager" />
         </div>
         {photoAi && <PhotoNote class="mt-1.5 px-4 text-right sm:px-0" />}
       </div>
