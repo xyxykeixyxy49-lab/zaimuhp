@@ -4,7 +4,7 @@
   /* 文字はゴシック体で統一（手本サイトと同じく、英数字は Helvetica、日本語は游ゴシック Medium を優先） */
   --font-sans: "Helvetica Neue", Helvetica, Arial, "Yu Gothic Medium", "游ゴシック Medium", YuGothic, "Yu Gothic", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
   --font-serif: var(--font-sans); /* 見出しもゴシック体 */
-  --font-mincho: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; /* トップの合言葉だけに使う */
+  --font-mincho: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; /* トップの信条（縦書き）だけに使う */
   --font-en: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-logo: "Cormorant Garamond", "Times New Roman", serif; /* ロゴの社名だけ */
 
@@ -82,7 +82,7 @@
 @keyframes hero-fade { 0% { opacity: 0; } 5% { opacity: 1; } 33% { opacity: 1; } 40% { opacity: 0; } 100% { opacity: 0; } }
 @keyframes hero-zoom { 0% { transform: scale(1.08); } 40% { transform: scale(1); } 100% { transform: scale(1); } }
 
-/* 縦書きの合言葉 */
+/* 縦書きの信条 */
 .tate { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 0.35em; }
 
 /* ===== 動き（src/scripts/motion.ts と対） ===== */

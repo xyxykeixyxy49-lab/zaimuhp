@@ -5,10 +5,11 @@ import PageHero from '../../components/PageHero.astro';
 import NewsList from '../../components/NewsList.astro';
 import ContactCta from '../../components/ContactCta.astro';
 const news = (await getCollection('news', (n) => !n.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-const cats = ['すべて', 'お知らせ', 'イベント', '開催報告'] as const;
+// 記事が1件もない種類のボタンは出さない
+const cats = ['すべて', ...(['お知らせ', 'イベント', '開催報告'] as const).filter((c) => news.some((n) => n.data.category === c))];
 ---
-<Base title="お知らせ・イベント" description="compassion consulting株式会社からのお知らせ、公開研修・セミナーなどのイベント案内。">
-  <PageHero en="News & Events" title="お知らせ・イベント" lead="公開研修やセミナーの日程、会社からのお知らせを掲載します。" />
+<Base title="お知らせ・イベント" description="compassion consulting株式会社からのお知らせ、セミナーなどのイベント案内。">
+  <PageHero en="News & Events" title="お知らせ・イベント" lead="セミナーの日程や、会社からのお知らせを掲載します。" />
   <section class="section">
     <div class="container-x max-w-4xl">
       <div class="flex flex-wrap gap-2" role="tablist" aria-label="種類で絞り込む">
