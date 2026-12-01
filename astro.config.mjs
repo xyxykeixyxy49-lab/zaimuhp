@@ -8,8 +8,8 @@ const secret = () => envField.string({ context: 'server', access: 'secret', opti
 const pub = () => envField.string({ context: 'client', access: 'public', optional: true });
 
 export default defineConfig({
-  // 本番ドメイン（compassion-c.com など）が決まったら差し替える
-  site: 'https://zaimuhp.xyxykeixyxy49.workers.dev',
+  // 本番の住所（www付きで来た人は Cloudflare で wwwなしへ転送する）
+  site: 'https://compassion-c.com',
   adapter: cloudflare({ imageService: 'passthrough' }),
   integrations: [sitemap()],
   devToolbar: { enabled: false },
@@ -25,8 +25,8 @@ export default defineConfig({
       PUBLIC_TURNSTILE_SITE_KEY: pub(),
       // 公式LINE（友だち追加URL）
       PUBLIC_LINE_ADD_FRIEND_URL: pub(),
-      // サイトの状態：review（関係者確認用。検索除外・レビュー帯・フォームはテスト送信）／production（一般公開）
-      PUBLIC_SITE_MODE: envField.enum({ context: 'client', access: 'public', values: ['review', 'production'], default: 'review' }),
+      // サイトの状態：production（一般公開・既定）／review（関係者確認用。検索除外・レビュー帯・フォームはテスト送信）
+      PUBLIC_SITE_MODE: envField.enum({ context: 'client', access: 'public', values: ['review', 'production'], default: 'production' }),
     },
   },
 });

@@ -1,5 +1,10 @@
 {
   "name": "zaimuhp",
   "compatibility_date": "2026-10-01",
-  "compatibility_flags": ["nodejs_compat"]
+  "compatibility_flags": ["nodejs_compat"],
+  // お問い合わせメールの差出人と通知先（RESEND_API_KEY はダッシュボードのシークレットに登録）
+  "vars": {
+    "MAIL_FROM": "compassion consulting <nakagawa@compassion-c.com>",
+    "ADMIN_EMAIL": "nakagawa@compassion-c.com"
+  }
 }
