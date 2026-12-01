@@ -92,6 +92,8 @@
 .has-motion [data-img-reveal],
 .has-motion [data-stagger] > * { opacity: 0; }
 [data-split] .char { display: inline-block; will-change: transform; }
+/* 文節（BudouXの区切り）ごとにまとめ、見出しが言葉の途中で折り返さないようにする（1行に収まらない長い文節だけは中で折り返す） */
+[data-split] .phrase { display: inline-block; max-width: 100%; }
 [data-split] { overflow: hidden; padding-bottom: 0.08em; }
 [data-site-header] { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
 html.lenis, html.lenis body { height: auto; }
@@ -135,3 +137,8 @@ html.lenis, html.lenis body { height: auto; }
   .hero-slide:first-child { opacity: 1; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* 日本語の改行：ビルド時に BudouX が入れた文節の区切り（<wbr>）と句読点・空白でだけ折り返す。
+   収まらない長い語だけは例外的にどこでも折り返す（はみ出し防止） */
+.budoux { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+input, textarea, select { word-break: normal; }

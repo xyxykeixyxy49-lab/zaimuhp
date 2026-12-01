@@ -3,6 +3,7 @@ import { defineConfig, envField } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import budoux from './integrations/budoux.mjs';
 
 const secret = () => envField.string({ context: 'server', access: 'secret', optional: true });
 const pub = () => envField.string({ context: 'client', access: 'public', optional: true });
@@ -11,7 +12,7 @@ export default defineConfig({
   // 本番の住所（www付きで来た人は Cloudflare で wwwなしへ転送する）
   site: 'https://compassion-c.com',
   adapter: cloudflare({ imageService: 'passthrough' }),
-  integrations: [sitemap()],
+  integrations: [sitemap(), budoux()],
   devToolbar: { enabled: false },
   vite: { plugins: [tailwindcss()] },
   env: {
