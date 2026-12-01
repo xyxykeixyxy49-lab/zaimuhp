@@ -9,9 +9,11 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** お知らせ記事など。og:type を article にし、記事の構造化データを出す */
+  article?: { published: Date };
 }
-const { title, description = site.description, noindex = false } = Astro.props;
-const fullTitle = title ? `${title}｜${site.name}` : `${site.name}｜${site.motto}`;
+const { title, description = site.description, noindex = false, article } = Astro.props;
+const fullTitle = title ? `${title}｜${site.name}` : `${site.name}｜経営シミュレーション研修・財務支援・営業支援`;
 const ogImage = new URL('/photos/nakagawa-5244.jpg', Astro.site);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const isReview = PUBLIC_SITE_MODE !== 'production';
@@ -25,7 +27,7 @@ const isReview = PUBLIC_SITE_MODE !== 'production';
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {(noindex || isReview) && <meta name="robots" content="noindex, nofollow" />}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -33,6 +35,8 @@ const isReview = PUBLIC_SITE_MODE !== 'production';
     <meta property="og:locale" content="ja_JP" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1800" />
+    <meta property="og:image:height" content="1200" />
     <meta name="theme-color" content="#31305d" />
     <link rel="icon" href="/logo-mark.png" type="image/png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -52,7 +56,32 @@ const isReview = PUBLIC_SITE_MODE !== 'production';
       logo: new URL('/logo.png', Astro.site).toString(),
       email: site.email,
       telephone: site.tel,
+      address: { '@type': 'PostalAddress', addressCountry: 'JP', addressRegion: '東京都', addressLocality: '国分寺市' },
+      founder: { '@type': 'Person', name: site.representative, jobTitle: site.representativeTitle },
     })} />
+    {Astro.url.pathname === '/' && (
+      <script type="application/ld+json" set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: site.name,
+        alternateName: site.nameKana,
+        url: Astro.site?.toString(),
+        inLanguage: 'ja',
+      })} />
+    )}
+    {article && (
+      <script type="application/ld+json" set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'NewsArticle',
+        headline: title,
+        description,
+        datePublished: article.published.toISOString().slice(0, 10),
+        image: [ogImage.toString()],
+        author: { '@type': 'Organization', name: site.name, url: Astro.site?.toString() },
+        publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: new URL('/logo.png', Astro.site).toString() } },
+        mainEntityOfPage: canonical.toString(),
+      })} />
+    )}
     <script is:inline>
       // 動きを付ける端末では、表示前の要素を隠す。JSが読み込めなかったときは3秒後に元に戻す
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

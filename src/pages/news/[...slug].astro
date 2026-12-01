@@ -12,7 +12,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 ---
-<Base title={d.title} description={d.description}>
+<Base title={d.title} description={d.description} article={{ published: d.date }}>
   <PageHero en={d.category === 'イベント' ? 'Event' : 'News'} title={d.title} lead={d.date.toLocaleDateString('ja-JP')} crumbs={[{ href: '/news/', label: 'お知らせ・イベント' }]} />
   <article class="section !pt-4">
     <div class="container-x max-w-3xl">

@@ -12,7 +12,8 @@ export default defineConfig({
   // 本番の住所（www付きで来た人は Cloudflare で wwwなしへ転送する）
   site: 'https://compassion-c.com',
   adapter: cloudflare({ imageService: 'passthrough' }),
-  integrations: [sitemap(), budoux()],
+  // 送信完了ページは検索に出さない（noindex）ので、サイトマップにも載せない
+  integrations: [sitemap({ filter: (page) => !page.includes('/thanks/') }), budoux()],
   devToolbar: { enabled: false },
   vite: { plugins: [tailwindcss()] },
   env: {

@@ -103,7 +103,7 @@ const tiles = [
           <li>
             <a href={s.href} class="group block h-full bg-paper">
               <div class="zoom-hover aspect-[4/3] overflow-hidden">
-                <img src={s.photo} alt="" class="h-full w-full object-cover" loading="lazy" />
+                <img src={s.photo} alt={`${s.label}のイメージ`} class="h-full w-full object-cover" loading="lazy" />
               </div>
               <div class="p-6 sm:p-7">
                 <p class="flex items-baseline gap-3">
