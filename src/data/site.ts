@@ -20,7 +20,9 @@ export const site = {
 };
 
 // 「大切にしていること」の背景写真（トップ・会社概要で共通。差し替えはここだけ）
-export const valuesBgPhoto = '/photos/building-exterior.jpg';
+// Unsplash の無料写真（Unsplashライセンス：商用利用可・クレジット表記不要）
+// 出典: https://unsplash.com/photos/2WHTac8jVA8
+export const valuesBgPhoto = '/photos/tokyo-skyline.jpg';
 
 // 3つの事業。トップ・メニュー・各ページで共通に使う
 export const services = [

@@ -4,6 +4,6 @@ interface Props { photo: string; veil?: string }
 const { photo, veil = 'bg-navy-900/85' } = Astro.props;
 ---
 <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-  <img src={photo} alt="" class="bg-pan absolute inset-y-0 left-0 h-full w-[140%] max-w-none object-cover" loading="lazy" />
+  <img src={photo} alt="" class="bg-pan absolute inset-y-0 left-0 h-full w-[140%] max-w-none object-cover object-[center_65%]" loading="lazy" />
   <div class:list={['absolute inset-0', veil]}></div>
 </div>
