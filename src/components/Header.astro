@@ -4,7 +4,7 @@ import { nav, services, site } from '../data/site';
 import Logo from './Logo.astro';
 const path = Astro.url.pathname;
 ---
-<header class="sticky top-0 z-40" data-site-header>
+<header class="sticky top-0 z-40 transition-transform duration-300 ease-out" data-site-header>
   <div class="border-b border-black/5 bg-white/92 backdrop-blur">
     <div class="container-x flex h-[72px] items-center justify-between gap-4">
       <a href="/" class="shrink-0" aria-label={`${site.name} トップへ`}><Logo /></a>
