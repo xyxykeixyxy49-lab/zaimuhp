@@ -49,7 +49,28 @@ function splitChars(el: HTMLElement) {
     }
     return [];
   };
-  const parts = [...el.childNodes].flatMap(walk);
+  // 文節の区切り（ビルド時に入る <wbr>）や空白ごとに、文字をひとまとまりにする
+  const group = (nodes: Node[]): Node[] => {
+    const out: Node[] = [];
+    let phrase: HTMLElement | null = null;
+    for (const n of nodes) {
+      if (n instanceof HTMLElement && n.classList.contains('char')) {
+        if (!phrase) {
+          phrase = document.createElement('span');
+          phrase.className = 'phrase';
+          phrase.setAttribute('aria-hidden', 'true');
+          out.push(phrase);
+        }
+        phrase.appendChild(n);
+        continue;
+      }
+      phrase = null;
+      if (n instanceof HTMLElement && n.tagName !== 'BR' && n.tagName !== 'WBR') n.replaceChildren(...group([...n.childNodes]));
+      out.push(n);
+    }
+    return out;
+  };
+  const parts = group([...el.childNodes].flatMap(walk));
   el.replaceChildren(...parts);
   el.dataset.splitDone = '1';
   return el.querySelectorAll('.char');
