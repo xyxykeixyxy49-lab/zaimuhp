@@ -10,12 +10,12 @@ const isTest = Astro.url.searchParams.get('test') === '1';
   <section class="section !pt-4">
     <div class="container-x max-w-2xl">
       {isTest && <p class="mb-8 bg-amber-100 p-4 text-sm font-bold text-amber-900">【テスト送信】確認用の公開版のため、実際のメール送信は行われていません。以下は本番での表示イメージです。</p>}
-      <p>ご入力いただいたメールアドレスに受付確認メールをお送りしました。<br />2営業日以内に担当者よりご連絡いたします。</p>
+      <p>ご入力いただいたメールアドレスに受付確認メールをお送りしました。<br />2営業日以内（土日祝を除く）に担当者よりご連絡いたします。</p>
       <p class="mt-2 text-sm text-muted">メールが届かない場合は、迷惑メールフォルダをご確認ください。</p>
       {PUBLIC_LINE_ADD_FRIEND_URL && (
         <div class="card mt-10">
           <p class="font-bold text-navy-900">公式LINEもぜひご登録ください</p>
-          <p class="mt-2 text-sm text-muted">公開研修やセミナーのご案内をお届けします。</p>
+          <p class="mt-2 text-sm text-muted">セミナーのご案内をお届けします。</p>
           <a href={PUBLIC_LINE_ADD_FRIEND_URL} class="btn-line mt-4" target="_blank" rel="noopener">LINEで友だち追加</a>
         </div>
       )}

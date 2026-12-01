@@ -66,7 +66,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   await sendMail(
     email,
     `【${site.shortName}】お問い合わせを受け付けました`,
-    `${name} 様\n\nこのたびは${site.name}へお問い合わせいただき、誠にありがとうございます。\n以下の内容で受け付けました。2営業日以内に担当者よりご連絡いたします。\n\n${body}\n\n――――――――――\n${site.name}\nTEL ${site.tel}\nMail ${site.email}`,
+    `${name} 様\n\nこのたびは${site.name}へお問い合わせいただき、誠にありがとうございます。\n以下の内容で受け付けました。2営業日以内（土日祝を除く）に担当者よりご連絡いたします。\n\n${body}\n\n――――――――――\n${site.name}\nTEL ${site.tel}\nMail ${site.email}`,
   );
 
   return redirect('/thanks/', 303);
