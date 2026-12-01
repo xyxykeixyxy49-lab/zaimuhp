@@ -25,8 +25,8 @@ export default defineConfig({
       PUBLIC_TURNSTILE_SITE_KEY: pub(),
       // 公式LINE（友だち追加URL）
       PUBLIC_LINE_ADD_FRIEND_URL: pub(),
-      // サイトの状態：review（関係者確認用。検索除外・レビュー帯・フォームはテスト送信）／production（一般公開）
-      PUBLIC_SITE_MODE: envField.enum({ context: 'client', access: 'public', values: ['review', 'production'], default: 'review' }),
+      // サイトの状態：production（一般公開・既定）／review（関係者確認用。検索除外・レビュー帯・フォームはテスト送信）
+      PUBLIC_SITE_MODE: envField.enum({ context: 'client', access: 'public', values: ['review', 'production'], default: 'production' }),
     },
   },
 });

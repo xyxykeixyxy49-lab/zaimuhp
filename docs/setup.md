@@ -7,10 +7,12 @@
 
 | `PUBLIC_SITE_MODE` | 状態 |
 |---|---|
-| 未設定 または `review`（既定） | **レビュー版**：画面上部に「レビュー版」の帯／検索エンジンに登録させない（noindex・robots.txt）／フォームはテスト送信（Notion記録・メール送信なし） |
-| `production` | **一般公開**：上記をすべて解除 |
+| `review` | **レビュー版**：画面上部に「レビュー版」の帯／検索エンジンに登録させない（noindex・robots.txt）／フォームはテスト送信（Notion記録・メール送信なし） |
+| 未設定 または `production`（既定） | **一般公開**：上記をすべて解除（2026-12-01 から既定） |
 
-一般公開するときは、Cloudflare の「設定 → 変数とシークレット」**および「ビルド」の変数**に `PUBLIC_SITE_MODE=production` を追加して再デプロイします（ページの多くはビルド時に作られるため、ビルド側の変数も必要）。
+確認用に戻すときは、Cloudflare の「ビルド」の変数に `PUBLIC_SITE_MODE=review` を追加して再デプロイします（ページはビルド時に作られるため、ビルド側の変数が必要）。
+
+差出人 `MAIL_FROM` と通知先 `ADMIN_EMAIL` は `wrangler.jsonc` の `vars` に書いてあります。`RESEND_API_KEY` だけは Cloudflare の「変数とシークレット」にシークレットとして登録します。
 
 関係者だけに見せたいときは Cloudflare Zero Trust の「Access」でアプリを追加し、許可するメールアドレスを登録します（50人まで無料）。
 
