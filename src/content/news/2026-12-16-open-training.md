@@ -6,6 +6,7 @@ description: 会社経営をまるごと体験。経営と数字のつながり�
 eventDate: 2026年12月16日（水）
 place: 東京・渋谷（会場の詳細はお申し込み後にご案内します）
 fee: 19,800円（お一人さま）
+applyUrl: https://docs.google.com/forms/d/e/1FAIpQLSdahYAvoNLRu98AI-2lKQIkrNsE8Eqr_R7i3cZwMtxig2ku6A/viewform
 ---
 
 経営シミュレーション研修の公開研修を、東京・渋谷で開催します。
@@ -20,4 +21,4 @@ fee: 19,800円（お一人さま）
 
 ## お申し込み
 
-お申し込みページは準備中です。お急ぎの方は[お問い合わせフォーム](/contact/)からご連絡ください。
+[お申し込みフォーム](https://docs.google.com/forms/d/e/1FAIpQLSdahYAvoNLRu98AI-2lKQIkrNsE8Eqr_R7i3cZwMtxig2ku6A/viewform)からお申し込みください（Googleフォームが開きます）。ご不明な点は[お問い合わせフォーム](/contact/)からどうぞ。

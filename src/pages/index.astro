@@ -104,6 +104,9 @@ const tiles = [
             <span class="text-sm font-bold text-blue-600">詳しく見る →</span>
           </a>
         )}
+        {event?.data.applyUrl && (
+          <a href={event.data.applyUrl} class="btn-accent -mt-4 justify-self-start !py-2.5 reveal" target="_blank" rel="noopener">このイベントに申し込む</a>
+        )}
         <NewsList items={news.slice(0, 4)} />
       </div>
     </div>
