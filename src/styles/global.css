@@ -113,7 +113,9 @@ html.lenis, html.lenis body { height: auto; }
 .bg-word { mask-image: none; font-family: var(--font-en); font-weight: 700; font-size: clamp(5.5rem, 18vw, 15rem); line-height: 1; letter-spacing: 0.04em; color: transparent; -webkit-text-stroke: 1px rgb(49 48 93 / 0.10); }
 .bg-word span { padding-right: 0.5em; }
 /* 背景写真がゆっくり横にスライドする（大切にしていること。写真は幅140%で、左端→右端を往復） */
-.bg-pan { animation: bg-pan 45s ease-in-out infinite alternate; will-change: transform; }
+/* 速さはトップの「NEWS」が流れる速さ（PC 約45px/秒・スマホ 約16px/秒）にそろえている */
+.bg-pan { animation: bg-pan 13s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; will-change: transform; }
+@media (max-width: 767px) { .bg-pan { animation-duration: 10s; } }
 @keyframes bg-pan { from { transform: translateX(0); } to { transform: translateX(-28.5%); } }
 /* トップの文字：光や写真が重なっても読めるよう、ごく淡い影 */
 .hero-copy { text-shadow: 0 1px 14px rgb(20 19 52 / 0.55), 0 0 2px rgb(20 19 52 / 0.35); }
