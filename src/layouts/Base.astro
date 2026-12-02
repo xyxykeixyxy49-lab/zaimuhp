@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site, services } from '../data/site';
 import { PUBLIC_SITE_MODE } from 'astro:env/client';
 
 interface Props {
@@ -58,6 +58,11 @@ const isReview = PUBLIC_SITE_MODE !== 'production';
       telephone: site.tel,
       address: { '@type': 'PostalAddress', addressCountry: 'JP', addressRegion: '東京都', addressLocality: '国分寺市' },
       founder: { '@type': 'Person', name: site.representative, jobTitle: site.representativeTitle },
+      // 3つの事業を「この会社が提供するサービス」として伝える（検索エンジン・AI向け）
+      makesOffer: services.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: `${s.label}（${s.name}）`, description: s.lead, url: new URL(s.href, Astro.site).toString(), areaServed: 'JP' },
+      })),
     })} />
     {Astro.url.pathname === '/' && (
       <script type="application/ld+json" set:html={JSON.stringify({

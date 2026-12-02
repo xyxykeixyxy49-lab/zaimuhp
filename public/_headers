@@ -1,0 +1,10 @@
+# ブラウザへの安全指示（Cloudflare が公開ファイルに付けて返す）
+# - 常に https で開く／他のサイトの中に埋め込ませない／ファイルの種類をごまかさせない
+# - 外のサイトへ移るときに、こちらのページのアドレスを渡しすぎない
+# - カメラ・マイク・位置情報は使わない
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
