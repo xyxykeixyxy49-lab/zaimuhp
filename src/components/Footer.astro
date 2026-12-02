@@ -11,7 +11,7 @@ import { PUBLIC_LINE_ADD_FRIEND_URL } from 'astro:env/client';
       <dl class="mt-4 grid gap-1 text-sm">
         <div class="flex gap-3"><dt class="w-12 shrink-0 text-white/40">所在地</dt><dd>{site.address}</dd></div>
         <div class="flex gap-3"><dt class="w-12 shrink-0 text-white/40">TEL</dt><dd><a href={`tel:${site.tel.replace(/-/g, '')}`} class="hover:text-white">{site.tel}</a></dd></div>
-        <div class="flex gap-3"><dt class="w-12 shrink-0 text-white/40">Mail</dt><dd><a href={`mailto:${site.email}`} class="hover:text-white break-all">{site.email}</a></dd></div>
+        <div class="flex gap-3"><dt class="w-12 shrink-0 text-white/40">Mail</dt><dd class="min-w-0"><a href={`mailto:${site.email}`} class="hover:text-white [overflow-wrap:anywhere]">{site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}</a></dd></div>
       </dl>
       {PUBLIC_LINE_ADD_FRIEND_URL && <a href={PUBLIC_LINE_ADD_FRIEND_URL} class="btn-line mt-6 !py-2.5 text-xs" target="_blank" rel="noopener">公式LINEで友だち追加</a>}
     </div>
@@ -24,8 +24,8 @@ import { PUBLIC_LINE_ADD_FRIEND_URL } from 'astro:env/client';
       </nav>
       <nav aria-label="フッターメニュー">
         <p class="font-en text-gold-400">Menu</p>
-        <ul class="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-1">
-          {footerNav.filter((n) => !services.some((s) => s.href === n.href)).map((n) => <li><a href={n.href} class="hover:text-white">{n.label}</a></li>)}
+        <ul class="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-sm min-[340px]:grid-cols-2 sm:grid-cols-1">
+          {footerNav.filter((n) => !services.some((s) => s.href === n.href)).map((n) => <li><a href={n.href} class="whitespace-nowrap hover:text-white">{n.label}</a></li>)}
         </ul>
       </nav>
     </div>

@@ -6,8 +6,8 @@ const path = Astro.url.pathname;
 ---
 <header class="sticky top-0 z-40 transition-transform duration-300 ease-out" data-site-header>
   <div class="border-b border-black/5 bg-white/92 backdrop-blur">
-    <div class="container-x flex h-[72px] items-center justify-between gap-4">
-      <a href="/" class="shrink-0" aria-label={`${site.name} トップへ`}><Logo /></a>
+    <div class="container-x flex h-[72px] items-center justify-between gap-3 sm:gap-4">
+      <a href="/" class="min-w-0" aria-label={`${site.name} トップへ`}><Logo /></a>
       <nav class="ml-auto hidden lg:block" aria-label="メインメニュー">
         <ul class="flex items-center gap-5 xl:gap-7 text-[13px] font-bold tracking-wider text-navy-800 whitespace-nowrap">
           {nav.map((n) => (
@@ -23,13 +23,13 @@ const path = Astro.url.pathname;
         </ul>
       </nav>
       <a href="/contact/" class="btn-accent hidden shrink-0 whitespace-nowrap !px-5 !py-2.5 text-xs sm:inline-flex">お問い合わせ</a>
-      <button id="menu-btn" class="lg:hidden -mr-1 flex flex-col items-center gap-1 p-2 text-navy-900" aria-controls="sp-menu" aria-expanded="false" aria-label="メニューを開く">
+      <button id="menu-btn" class="lg:hidden -mr-1 flex shrink-0 flex-col items-center gap-1 p-2 text-navy-900" aria-controls="sp-menu" aria-expanded="false" aria-label="メニューを開く">
         <span class="relative block h-3.5 w-7" aria-hidden="true">
           <span class="menu-bar absolute left-0 top-0 h-px w-full bg-current transition"></span>
           <span class="menu-bar absolute left-0 top-1/2 h-px w-full bg-current transition"></span>
           <span class="menu-bar absolute left-0 bottom-0 h-px w-full bg-current transition"></span>
         </span>
-        <span class="font-en text-[10px] tracking-[0.2em]" data-menu-label>MENU</span>
+        <span class="whitespace-nowrap font-en text-[10px] tracking-[0.2em]" data-menu-label>MENU</span>
       </button>
     </div>
   </div>

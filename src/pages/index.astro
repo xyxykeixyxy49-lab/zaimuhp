@@ -36,11 +36,11 @@ const tiles = [
     <!-- 写真の左端は動き（拡大・フェード）で細い線が出ることがあるため、動かない紺の帯でいつも覆う -->
     <div class="pointer-events-none absolute inset-y-0 left-0 hidden w-[36%] bg-gradient-to-r from-navy-900 from-85% to-navy-900/0 md:block" aria-hidden="true"></div>
     <div class="hero-copy relative container-x flex h-full items-end pb-14 md:items-center md:pb-0" data-hero-content>
-      <div class="flex items-start gap-6 sm:gap-10">
+      <div class="flex items-start gap-4 min-[360px]:gap-6 sm:gap-10">
         <h1 class="tate font-mincho text-[2rem] font-semibold leading-none sm:text-[3.4rem]" aria-label={site.motto}>利よりも、義を。</h1>
         <div class="pt-2">
           <p class="hidden font-en text-lg tracking-[0.12em] text-gold-400 sm:block sm:text-xl">{site.mottoEn}</p>
-          <p class="font-mincho text-lg leading-loose sm:mt-6 sm:text-2xl">「人のために動いた人」と<br />言われる仕事を。</p>
+          <p class="font-mincho text-[clamp(0.95rem,4.6vw,1.125rem)] leading-loose sm:mt-6 sm:text-2xl">「人のために動いた人」と<br />言われる仕事を。</p>
           <p class="mt-6 hidden max-w-sm text-sm leading-relaxed text-white/80 sm:block">研修・財務・営業の3つの力で、<br class="sm:hidden" />経営者と組織の判断を支えます。</p>
           <a href="#services" class="btn-ghost mt-8 !px-6 !py-3 text-xs">事業を見る</a>
         </div>

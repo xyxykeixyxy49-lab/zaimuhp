@@ -4,6 +4,8 @@ import PhotoNote from './PhotoNote.astro';
 interface Props { en: string; title: string; lead?: string; photo?: string; photoPos?: string; photoAi?: boolean; photoAlt?: string; crumbs?: { href: string; label: string }[] }
 const { en, title, lead, photo, photoPos = 'center', photoAi = false, photoAlt = '', crumbs = [] } = Astro.props;
 // 検索結果に「トップ › お知らせ › …」の道筋を出すための情報（パンくずと同じ内容）
+// 「研修事業｜未来経営ラボ」のような見出しは、狭い画面では「｜」のあとで折り返す（言葉の途中で切れないように）
+const titleParts = title.split('｜');
 const breadcrumb = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -27,7 +29,7 @@ const breadcrumb = {
         </ol>
       </nav>
       <p class="eyebrow mt-8">{en}</p>
-      <h1 class="mt-2 text-3xl font-medium text-navy-900 sm:text-[2.6rem]" data-split>{title}</h1>
+      <h1 class="mt-2 text-[clamp(1.4rem,7.5vw,1.875rem)] font-medium text-navy-900 sm:text-[2.6rem]" data-split>{titleParts.map((t, i) => i ? <>｜<wbr />{t}</> : t)}</h1>
       <span class="rule-gold mt-6"></span>
       {lead && <p class="mt-6 max-w-xl text-muted reveal">{lead}</p>}
     </div>
