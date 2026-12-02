@@ -3,6 +3,11 @@
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat"],
   // お問い合わせメールの差出人と通知先（RESEND_API_KEY はダッシュボードのシークレットに登録）
+  // 送信回数の制限（同じ人・同じメールアドレスから60秒に何度も送れないようにする。無料）
+  "ratelimits": [
+    { "name": "CONTACT_BY_IP", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } },
+    { "name": "CONTACT_BY_EMAIL", "namespace_id": "1002", "simple": { "limit": 2, "period": 60 } }
+  ],
   "vars": {
     "MAIL_FROM": "compassion consulting <nakagawa@compassion-c.com>",
     "ADMIN_EMAIL": "nakagawa@compassion-c.com"

@@ -5,6 +5,7 @@ import { getSecret } from 'astro:env/server';
 import { PUBLIC_SITE_MODE } from 'astro:env/client';
 import { contactTopics, site } from '../../data/site';
 import { sendMail } from '../../lib/mail';
+import { env } from 'cloudflare:workers';
 
 export const prerender = false;
 
@@ -25,7 +26,23 @@ async function verifyTurnstile(token: string, ip: string | null) {
   return ((await res.json()) as { success?: boolean }).success === true;
 }
 
+// 送信回数の制限（Cloudflare の無料機能。設定が無い環境では制限しない）
+type Limiter = { limit: (o: { key: string }) => Promise<{ success: boolean }> };
+async function allowed(name: 'CONTACT_BY_IP' | 'CONTACT_BY_EMAIL', key: string) {
+  const limiter = env[name] as Limiter | undefined;
+  if (!limiter || !key) return true;
+  try {
+    return (await limiter.limit({ key })).success;
+  } catch {
+    return true;
+  }
+}
+const tooMany = () =>
+  bad('短い時間に何度も送信されたため、受け付けを一時的に止めています。1分ほど待ってから、もう一度お試しください。');
+
 export const POST: APIRoute = async ({ request, redirect }) => {
+  const ip = request.headers.get('CF-Connecting-IP') ?? '';
+  if (!(await allowed('CONTACT_BY_IP', ip))) return tooMany();
   const form = await request.formData();
 
   // 迷惑メール対策：見えない入力欄＋Turnstile
@@ -45,6 +62,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad('メールアドレスの形式が正しくありません。');
   if (!message) return bad('お問い合わせ内容を入力してください。');
   if (s(form.get('privacy')) !== 'on') return bad('個人情報の取り扱いへの同意が必要です。');
+  if (!(await allowed('CONTACT_BY_EMAIL', email))) return tooMany();
 
   const body = [
     ['種類', topic],
@@ -63,10 +81,12 @@ export const POST: APIRoute = async ({ request, redirect }) => {
 
   const admin = getSecret('ADMIN_EMAIL') || site.email;
   await sendMail(admin, `【HPお問い合わせ】${topic}｜${name} 様`, `${body}\n\n流入元：${s(form.get('source'), 500) || '不明'}`, email);
+  // 自動返信は決まった文面だけにする（入力された文章は入れない）。
+  // 他人のアドレスを入れて送られても、こちらの文面以外は届かないので、迷惑メールの「踏み台」に使えない。
   await sendMail(
     email,
     `【${site.shortName}】お問い合わせを受け付けました`,
-    `${name} 様\n\nこのたびは${site.name}へお問い合わせいただき、誠にありがとうございます。\n以下の内容で受け付けました。2営業日以内（土日祝を除く）に担当者よりご連絡いたします。\n\n${body}\n\n――――――――――\n${site.name}\nTEL ${site.tel}\nMail ${site.email}`,
+    `このたびは${site.name}へお問い合わせいただき、誠にありがとうございます。\n「${topic}」のお問い合わせを受け付けました。2営業日以内（土日祝を除く）に担当者よりご連絡いたします。\n\nお心当たりのない場合は、どなたかが誤ってこのメールアドレスを入力された可能性があります。お手数ですが、このメールは破棄してください。\n\n――――――――――\n${site.name}\nTEL ${site.tel}\nMail ${site.email}`,
   );
 
   return redirect('/thanks/', 303);
