@@ -11,7 +11,7 @@ const { current } = Astro.props;
     <ul class="mt-6 grid gap-6 md:grid-cols-2">
       {services.filter((s) => s.href !== current).map((s) => (
         <li>
-          <a href={s.href} class="group grid grid-cols-[120px_1fr] items-center gap-5 bg-paper sm:grid-cols-[180px_1fr]">
+          <a href={s.href} class="group grid grid-cols-[120px_minmax(0,1fr)] items-center gap-5 bg-paper sm:grid-cols-[180px_1fr]">
             <span class="zoom-hover block aspect-square overflow-hidden"><img src={s.photo} alt={`${s.label}のイメージ`} class="h-full w-full object-cover" loading="lazy" /></span>
             <span class="pr-4">
               <span class="font-en text-bronze-500">{s.no} {s.en}</span>

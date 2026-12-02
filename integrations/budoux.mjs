@@ -8,6 +8,10 @@ import { fileURLToPath } from 'node:url';
 import { parseHTML } from 'linkedom';
 import { HTMLProcessingParser, jaModel } from 'budoux';
 
+// カタカナ3文字以上 + 漢字 の境目
+const KATA_KANJI = /[ァ-ヶー]{3}[一-龯]/;
+const KATA_KANJI_SPLIT = /(?<=[ァ-ヶー]{3})(?=[一-龯])/;
+
 async function* htmlFiles(dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
@@ -27,6 +31,17 @@ export default function budoux() {
           const { document } = parseHTML(html);
           const parser = new HTMLProcessingParser(jaModel, { className: 'budoux', separator: document.createElement('wbr') });
           parser.applyToElement(document.body);
+          // 「シミュレーション研修」のようにカタカナ語のあとに漢字が続く所も区切りにする
+          // （BudouX はひとまとまりにするため、狭い画面で「シミュレーション研／修」と切れていた）
+          const walker = document.createTreeWalker(document.body, 4 /* テキスト */);
+          const texts = [];
+          for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            if (!n.parentElement?.closest('script, style, title, textarea') && KATA_KANJI.test(n.textContent)) texts.push(n);
+          }
+          for (const n of texts) {
+            const parts = n.textContent.split(KATA_KANJI_SPLIT);
+            n.replaceWith(...parts.flatMap((t, i) => (i ? [document.createElement('wbr'), t] : [t])));
+          }
           await writeFile(file, '<!DOCTYPE html>' + document.documentElement.outerHTML);
           count++;
         }

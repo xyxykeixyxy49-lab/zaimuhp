@@ -52,8 +52,8 @@
 @utility prose-ja { @apply text-ink; }
 @utility field { @apply grid gap-1.5; }
 @utility field-label { @apply text-sm font-bold text-navy-900; }
-@utility req { @apply ml-2 bg-orange-500 px-1.5 py-0.5 text-[10px] font-bold text-white align-middle; }
-@utility opt { @apply ml-2 bg-black/10 px-1.5 py-0.5 text-[10px] font-bold text-muted align-middle; }
+@utility req { @apply ml-2 inline-block whitespace-nowrap bg-orange-500 px-1.5 py-0.5 text-[10px] font-bold text-white align-middle; }
+@utility opt { @apply ml-2 inline-block whitespace-nowrap bg-black/10 px-1.5 py-0.5 text-[10px] font-bold text-muted align-middle; }
 @utility input { @apply w-full border border-black/15 bg-white px-4 py-3 text-base outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/15; }
 @utility hint { @apply text-xs text-muted; }
 
@@ -141,6 +141,8 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 /* 日本語の改行：ビルド時に BudouX が入れた文節の区切り（<wbr>）と句読点・空白でだけ折り返す。
-   収まらない長い語だけは例外的にどこでも折り返す（はみ出し防止） */
-.budoux { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+   収まらない長い語だけは例外的にどこでも折り返す（はみ出し防止）。
+   anywhere ではなく break-word にする：anywhere だと横並びの部品（番号「01」など）が
+   1文字幅まで縮んで「0／1」と縦に崩れるため（Android の狭い画面で目立った） */
+.budoux { word-break: keep-all; overflow-wrap: break-word; line-break: strict; }
 input, textarea, select { word-break: normal; }
