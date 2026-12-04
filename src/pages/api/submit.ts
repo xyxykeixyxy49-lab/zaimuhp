@@ -5,6 +5,7 @@ import { getSecret } from 'astro:env/server';
 import { PUBLIC_SITE_MODE } from 'astro:env/client';
 import { contactTopics, site } from '../../data/site';
 import { sendMail } from '../../lib/mail';
+import { adminNoticeMail, autoReplyMail, fillMail } from '../../data/mail';
 import { env } from 'cloudflare:workers';
 
 export const prerender = false;
@@ -79,15 +80,20 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   // 確認用の公開版：メールは送らず、完了画面だけ表示する
   if (PUBLIC_SITE_MODE !== 'production') return redirect('/thanks/?test=1', 303);
 
+  const values = {
+    お名前: name,
+    種類: topic,
+    入力内容: body,
+    流入元: s(form.get('source'), 500) || '不明',
+    当社名: site.name,
+    当社電話: site.tel,
+    当社メール: site.email,
+  };
   const admin = getSecret('ADMIN_EMAIL') || site.email;
-  await sendMail(admin, `【HPお問い合わせ】${topic}｜${name} 様`, `${body}\n\n流入元：${s(form.get('source'), 500) || '不明'}`, email);
-  // 自動返信は決まった文面だけにする（入力された文章は入れない）。
-  // 他人のアドレスを入れて送られても、こちらの文面以外は届かないので、迷惑メールの「踏み台」に使えない。
-  await sendMail(
-    email,
-    `【${site.shortName}】お問い合わせを受け付けました`,
-    `このたびは${site.name}へお問い合わせいただき、誠にありがとうございます。\n「${topic}」のお問い合わせを受け付けました。2営業日以内（土日祝を除く）に担当者よりご連絡いたします。\n\nお心当たりのない場合は、どなたかが誤ってこのメールアドレスを入力された可能性があります。お手数ですが、このメールは破棄してください。\n\n――――――――――\n${site.name}\nTEL ${site.tel}\nMail ${site.email}`,
-  );
+  await sendMail(admin, fillMail(adminNoticeMail.subject, values), fillMail(adminNoticeMail.body, values), email);
+  // 受付確認メール：入力内容を載せて、送った人があとで見返せるようにする。
+  // 他人のアドレスで悪用されないよう、ロボット対策（Turnstile）と送信回数の制限で守っている。
+  await sendMail(email, fillMail(autoReplyMail.subject, values), fillMail(autoReplyMail.body, values));
 
   return redirect('/thanks/', 303);
 };
