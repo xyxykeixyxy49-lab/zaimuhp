@@ -9,7 +9,7 @@
     { "name": "CONTACT_BY_EMAIL", "namespace_id": "1002", "simple": { "limit": 2, "period": 60 } }
   ],
   "vars": {
-    "MAIL_FROM": "compassion consulting <nakagawa@compassion-c.com>",
-    "ADMIN_EMAIL": "nakagawa@compassion-c.com"
+    "MAIL_FROM": "compassion consulting <info@compassion-c.com>",
+    "ADMIN_EMAIL": "info@compassion-c.com"
   }
 }
