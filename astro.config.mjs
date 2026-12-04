@@ -22,9 +22,10 @@ export default defineConfig({
       RESEND_API_KEY: secret(),
       MAIL_FROM: secret(),
       ADMIN_EMAIL: secret(),
-      // スパム対策（Cloudflare Turnstile）
+      // スパム対策（Cloudflare Turnstile）。サイトキーは公開してよい値なのでここに書く。
+      // 秘密の鍵 TURNSTILE_SECRET_KEY は Worker の「変数とシークレット」に入れる（入るまでは確認なしで受け付ける）
       TURNSTILE_SECRET_KEY: secret(),
-      PUBLIC_TURNSTILE_SITE_KEY: pub(),
+      PUBLIC_TURNSTILE_SITE_KEY: envField.string({ context: 'client', access: 'public', optional: true, default: '0x4AAAAAAGfPBMh_Wu0DXtCX' }),
       // 公式LINE（友だち追加URL）
       PUBLIC_LINE_ADD_FRIEND_URL: pub(),
       // サイトの状態：production（一般公開・既定）／review（関係者確認用。検索除外・レビュー帯・フォームはテスト送信）
