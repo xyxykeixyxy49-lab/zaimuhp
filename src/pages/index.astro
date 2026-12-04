@@ -10,6 +10,7 @@ import SlideBg from '../components/SlideBg.astro';
 import { values, mission, vision } from '../data/company';
 
 const news = (await getCollection('news', (n) => !n.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const event = news.find((n) => n.data.category === 'イベント');
 const heroPhotos = [
   { src: '/photos/nakagawa-5244.jpg', pos: '60% 30%', sp: '30% 30%' },
   { src: '/photos/nakagawa-5442.jpg', pos: '55% 35%', sp: '28% 35%' },
@@ -89,6 +90,23 @@ const tiles = [
         <a href="/news/" class="btn-outline mt-8 reveal">一覧を見る</a>
       </div>
       <div class="grid gap-8">
+        {event && (
+          <a href={`/news/${event.id}/`} class="group card grid gap-3 border-l-4 border-orange-500 !p-6 transition hover:shadow-lg reveal">
+            <span class="flex flex-wrap items-center gap-2">
+              <span class="badge bg-orange-500 text-white">開催予定のイベント</span>
+              {event.data.eventDate && <span class="text-sm font-bold text-navy-800">{event.data.eventDate}</span>}
+            </span>
+            <span class="font-serif text-lg font-semibold text-navy-900 group-hover:text-blue-600">{event.data.title}</span>
+            <span class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted">
+              {event.data.place && <span>会場：{event.data.place}</span>}
+              {event.data.fee && <span>参加費：{event.data.fee}</span>}
+            </span>
+            <span class="text-sm font-bold text-blue-600">詳しく見る →</span>
+          </a>
+        )}
+        {event?.data.applyUrl && (
+          <a href={event.data.applyUrl} class="btn-accent -mt-4 justify-self-start !py-2.5 reveal" target="_blank" rel="noopener">このイベントに申し込む</a>
+        )}
         <NewsList items={news.slice(0, 4)} />
       </div>
     </div>

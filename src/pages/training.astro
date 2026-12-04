@@ -1,9 +1,13 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import ContactCta from '../components/ContactCta.astro';
+import NewsList from '../components/NewsList.astro';
 import { organizerVoices, voices } from '../data/company';
+
+const events = (await getCollection('news', (n) => !n.data.draft && n.data.category === 'イベント')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
 const points = [
   { title: '会社の数字が「わかる」', body: '仕入れ・販売・投資の判断が、利益とお金の残り方にどうつながるのか。自分の手で決算まで行うので、決算書の見方が体で身につきます。' },
@@ -122,12 +126,21 @@ const flow = [
     </div>
   </section>
 
+  <!-- 公開研修(不定期開催) -->
+  <section class="section">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.5fr]">
+      <SectionTitle en="Open Seminar" title="公開研修のご案内" lead="まずは一人で体験してみたい方へ。どなたでも参加できる公開研修を、不定期で開いています。" />
+      <div>{events.length ? <NewsList items={events} /> : <p class="text-muted">現在ご案内中の公開研修はありません。</p>}</div>
+    </div>
+  </section>
+
   <!-- キャンセルポリシー -->
-  <section id="cancel" class="section">
+  <section id="cancel" class="section !pt-0">
     <div class="container-x max-w-3xl">
       <h2 class="text-xl font-semibold text-navy-900">キャンセルポリシー</h2>
       <!-- 【要確認】社団のキャンセルポリシーをもとに条件を決めたら、ここに表で載せる -->
       <p class="mt-4 text-sm">企業研修のお申し込み後に、お客様のご都合で中止・延期される場合は、所定のキャンセル料をいただきます。くわしい条件は、お見積りの際に書面でご案内します。</p>
+      <p class="mt-4 text-xs text-muted">※ 公開研修のキャンセルについては、各イベントのご案内をご確認ください。</p>
     </div>
   </section>
 
