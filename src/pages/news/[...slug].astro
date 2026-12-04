@@ -18,8 +18,8 @@ const d = entry.data;
     <div class="container-x max-w-3xl">
       {d.category === 'イベント' && (
         <dl class="card mb-10 grid gap-3 border-t-4 border-orange-500 text-sm sm:grid-cols-[7em_1fr]">
-          {d.eventDate && <><dt class="font-bold text-navy-900">日時</dt><dd>{d.eventDate}</dd></>}
-          {d.place && <><dt class="font-bold text-navy-900">会場</dt><dd>{d.place}</dd></>}
+          {d.eventDate && <><dt class="font-bold text-navy-900">日時</dt><dd>{d.eventDate}{d.time && <>　{d.time}</>}</dd></>}
+          {d.place && <><dt class="font-bold text-navy-900">会場</dt><dd>{d.place}{d.placeMapUrl && <> <a href={d.placeMapUrl} class="text-blue-600 underline underline-offset-4" target="_blank" rel="noopener">地図を見る</a></>}</dd></>}
           {d.fee && <><dt class="font-bold text-navy-900">参加費</dt><dd>{d.fee}</dd></>}
           <dt class="font-bold text-navy-900">お申し込み</dt>
           <dd>{d.applyUrl ? <a href={d.applyUrl} class="btn-accent !py-2.5" target="_blank" rel="noopener">申込ページへ</a> : <span>申込ページは準備中です。<a href="/contact/" class="text-blue-600 underline underline-offset-4">お問い合わせ</a>からご連絡ください。</span>}</dd>

@@ -4,7 +4,9 @@ date: 2026-11-30
 category: イベント
 description: 会社経営をまるごと体験。経営と数字のつながりを、楽しみながら体で覚える公開研修です。
 eventDate: 2026年12月16日（水）
-place: 東京・渋谷（会場の詳細はお申し込み後にご案内します）
+place: 東京都渋谷区渋谷2-22-6 幸和ビル4階
+placeMapUrl: https://maps.app.goo.gl/pYkVRswajV5yP2PF9
+time: 10:00〜18:30
 fee: 19,800円（お一人さま）
 applyUrl: https://docs.google.com/forms/d/e/1FAIpQLSdahYAvoNLRu98AI-2lKQIkrNsE8Eqr_R7i3cZwMtxig2ku6A/viewform
 ---

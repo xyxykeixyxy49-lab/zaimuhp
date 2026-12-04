@@ -13,6 +13,8 @@ const news = defineCollection({
     // イベントのときだけ使う項目
     eventDate: z.string().optional(), // 例：'2026年12月16日（水）'
     place: z.string().optional(),
+    placeMapUrl: z.string().url().optional(), // 会場の地図（Googleマップ）のURL
+    time: z.string().optional(), // 例：'10:00〜18:30'
     fee: z.string().optional(),
     applyUrl: z.string().url().optional(),
     draft: z.boolean().default(false),
