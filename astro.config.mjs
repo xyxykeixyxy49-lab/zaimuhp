@@ -26,8 +26,8 @@ export default defineConfig({
       // 秘密の鍵 TURNSTILE_SECRET_KEY は Worker の「変数とシークレット」に入れる（入るまでは確認なしで受け付ける）
       TURNSTILE_SECRET_KEY: secret(),
       PUBLIC_TURNSTILE_SITE_KEY: envField.string({ context: 'client', access: 'public', optional: true, default: '0x4AAAAAAGfPBMh_Wu0DXtCX' }),
-      // 公式LINE（友だち追加URL）
-      PUBLIC_LINE_ADD_FRIEND_URL: pub(),
+      // 公式LINE（友だち追加URL）。ID @072mwboc（2026-12-04 中川さんが開設）。公開してよい値なのでここに書く
+      PUBLIC_LINE_ADD_FRIEND_URL: envField.string({ context: 'client', access: 'public', optional: true, default: 'https://line.me/R/ti/p/@072mwboc' }),
       // サイトの状態：production（一般公開・既定）／review（関係者確認用。検索除外・レビュー帯・フォームはテスト送信）
       PUBLIC_SITE_MODE: envField.enum({ context: 'client', access: 'public', values: ['review', 'production'], default: 'production' }),
     },
