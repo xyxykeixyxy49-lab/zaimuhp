@@ -124,7 +124,10 @@ const flow = [
   <section class="section">
     <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.5fr]">
       <SectionTitle en="Open Seminar" title="公開研修のご案内" lead="まずは一人で体験してみたい方へ。どなたでも参加できる公開研修を、不定期で開いています。" />
-      <div>{events.length ? <NewsList items={events} /> : <p class="text-muted">現在ご案内中の公開研修はありません。</p>}</div>
+      <div>
+        {events.length ? <NewsList items={events} /> : <p class="text-muted">現在ご案内中の公開研修はありません。</p>}
+        <p class="mt-4 text-sm"><a href="/cancel-policy/" class="font-bold text-blue-600 underline underline-offset-4">研修キャンセルポリシー</a>（お申し込み前にご確認ください）</p>
+      </div>
     </div>
   </section>
 
@@ -132,9 +135,8 @@ const flow = [
   <section id="cancel" class="section !pt-0">
     <div class="container-x max-w-3xl">
       <h2 class="text-xl font-semibold text-navy-900">キャンセルポリシー</h2>
-      <!-- 【要確認】社団のキャンセルポリシーをもとに条件を決めたら、ここに表で載せる -->
-      <p class="mt-4 text-sm">企業研修のお申し込み後に、お客様のご都合で中止・延期される場合は、所定のキャンセル料をいただきます。くわしい条件は、お見積りの際に書面でご案内します。</p>
-      <p class="mt-4 text-xs text-muted">※ 公開研修のキャンセルについては、各イベントのご案内をご確認ください。</p>
+      <p class="mt-4 text-sm">研修のお申し込み後のキャンセル・日程変更は、キャンセルポリシーに沿って承ります。開催日の15日前までは無料、14日前からはキャンセル料がかかります。</p>
+      <a href="/cancel-policy/" class="btn-outline mt-6">キャンセルポリシーを見る</a>
     </div>
   </section>
 

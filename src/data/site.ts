@@ -68,6 +68,7 @@ export const footerNav = [
   { href: '/', label: 'トップ' },
   ...nav,
   { href: '/contact/', label: 'お問い合わせ' },
+  { href: '/cancel-policy/', label: 'キャンセルポリシー' },
   { href: '/privacy/', label: 'プライバシーポリシー' },
 ];
 
