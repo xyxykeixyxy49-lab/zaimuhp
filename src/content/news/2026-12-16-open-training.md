@@ -24,3 +24,5 @@ applyUrl: https://docs.google.com/forms/d/e/1FAIpQLSdahYAvoNLRu98AI-2lKQIkrNsE8E
 ## お申し込み
 
 [お申し込みフォーム](https://docs.google.com/forms/d/e/1FAIpQLSdahYAvoNLRu98AI-2lKQIkrNsE8Eqr_R7i3cZwMtxig2ku6A/viewform)からお申し込みください（Googleフォームが開きます）。ご不明な点は[お問い合わせフォーム](/contact/)からどうぞ。
+
+お申し込みの前に、[研修キャンセルポリシー](/cancel-policy/)をご確認ください。

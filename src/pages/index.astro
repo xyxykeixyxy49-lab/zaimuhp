@@ -108,6 +108,7 @@ const tiles = [
           <div class="-mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 reveal">
             {event.data.applyUrl && <a href={event.data.applyUrl} class="btn-accent !py-2.5" target="_blank" rel="noopener">このイベントに申し込む</a>}
             {event.data.placeMapUrl && <a href={event.data.placeMapUrl} class="text-sm font-bold text-blue-600 underline underline-offset-4" target="_blank" rel="noopener">会場の地図を見る</a>}
+            <a href="/cancel-policy/" class="text-sm font-bold text-blue-600 underline underline-offset-4">キャンセルポリシー</a>
           </div>
         )}
         <NewsList items={news.slice(0, 4)} />
