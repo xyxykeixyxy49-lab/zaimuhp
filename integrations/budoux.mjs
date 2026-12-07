@@ -42,6 +42,12 @@ export default function budoux() {
             const parts = n.textContent.split(KATA_KANJI_SPLIT);
             n.replaceWith(...parts.flatMap((t, i) => (i ? [document.createElement('wbr'), t] : [t])));
           }
+          // 開きかっこ（「『（【）の直後で折り返さないよう、見えない「つなぎ」の文字（U+2060）を入れる
+          // （iPhone の Safari では「公開研修「／経営…」のように、かっこだけが行末に残ることがあった）
+          const w2 = document.createTreeWalker(document.body, 4 /* テキスト */);
+          for (let n = w2.nextNode(); n; n = w2.nextNode()) {
+            if (!n.parentElement?.closest('script, style, title, textarea') && /[「『（【〈《]/.test(n.textContent)) n.textContent = n.textContent.replace(/([「『（【〈《])(?!\u2060)/g, '$1\u2060');
+          }
           await writeFile(file, '<!DOCTYPE html>' + document.documentElement.outerHTML);
           count++;
         }

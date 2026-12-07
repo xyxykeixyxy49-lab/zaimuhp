@@ -19,14 +19,15 @@ const cats = ['すべて', ...(['お知らせ', 'イベント', '開催報告'] 
     </div>
   </section>
   <ContactCta />
+  <!-- スクリプトは <Base> の中に置く（外に置くとビルドで消えて、ボタンが反応しなくなる） -->
+  <script>
+    // 種類のボタンで一覧を絞り込む
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-cat]');
+    const rows = document.querySelectorAll<HTMLLIElement>('#news-list li');
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+      const c = t.dataset.cat;
+      rows.forEach((r) => { r.hidden = c !== 'すべて' && r.querySelector('.badge')?.textContent !== c; });
+    }));
+  </script>
 </Base>
-<script>
-  // 種類のボタンで一覧を絞り込む
-  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-cat]');
-  const rows = document.querySelectorAll<HTMLLIElement>('#news-list li');
-  tabs.forEach((t) => t.addEventListener('click', () => {
-    tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
-    const c = t.dataset.cat;
-    rows.forEach((r) => { r.hidden = c !== 'すべて' && r.querySelector('.badge')?.textContent !== c; });
-  }));
-</script>
