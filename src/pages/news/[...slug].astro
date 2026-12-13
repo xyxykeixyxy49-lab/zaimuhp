@@ -19,6 +19,10 @@ const ymd = d.eventDate?.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
 const hm = d.time?.match(/(\d{1,2}):(\d{2})\D+(\d{1,2}):(\d{2})/);
 const pad = (n: string) => n.padStart(2, '0');
 const day = ymd && `${ymd[1]}-${pad(ymd[2])}-${pad(ymd[3])}`;
+// 「1月25日（月）・26日（火）」のように複数日のときは、最後の日を終了日にする（月をまたぐ「1月31日・2月1日」にも対応）
+const days = [...(d.eventDate ?? '').matchAll(/(?:(\d{1,2})月)?(\d{1,2})日/g)];
+const lastMonth = days.reduce((m, x) => x[1] ?? m, ymd?.[2] ?? '');
+const lastDay = ymd && days.length > 1 ? `${ymd[1]}-${pad(lastMonth)}-${pad(days[days.length - 1][2])}` : day;
 const price = d.fee?.replace(/,/g, '').match(/(\d+)円/)?.[1];
 const eventLd = d.category === 'イベント' && day && d.place ? {
   '@context': 'https://schema.org',
@@ -26,7 +30,7 @@ const eventLd = d.category === 'イベント' && day && d.place ? {
   name: d.title,
   description: d.description,
   startDate: hm ? `${day}T${pad(hm[1])}:${hm[2]}+09:00` : day,
-  ...(hm && { endDate: `${day}T${pad(hm[3])}:${hm[4]}+09:00` }),
+  ...(hm && { endDate: `${lastDay}T${pad(hm[3])}:${hm[4]}+09:00` }),
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   location: { '@type': 'Place', name: d.place, address: { '@type': 'PostalAddress', addressCountry: 'JP', streetAddress: d.place } },
