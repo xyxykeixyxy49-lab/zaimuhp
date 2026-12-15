@@ -12,8 +12,8 @@ import { values, mission, vision } from '../data/company';
 const news = (await getCollection('news', (n) => !n.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 // 開催予定のイベントは、開催日の近い順にすべてカードで出す（開催が終わったら記事を「開催報告」に変える）
 const events = news.filter((n) => n.data.category === 'イベント').sort((a, b) => (a.data.eventStart?.getTime() ?? 0) - (b.data.eventStart?.getTime() ?? 0));
-// トップの背景：高いところから見た晴れた日の東京都心。横にゆっくり流れる（往復）
-const heroView = '/photos/tokyo-skyline.jpg';
+// トップの背景：晴れた空とガラスのビル街（Canva の AI で作った画像）。横にゆっくり流れる（往復）
+const heroView = '/photos/ai-hero-buildings.jpg';
 const tiles = [
   { href: '/company/#message', en: 'Message', label: '代表あいさつ' },
   { href: '/company/#values', en: 'Our Values', label: '大切にしていること' },
@@ -24,7 +24,7 @@ const tiles = [
 ];
 ---
 <Base>
-  <!-- ヒーロー：高いところから見た東京の景色が、窓の外を眺めるようにゆっくり横へ流れる。縦書きの信条を重ねる -->
+  <!-- ヒーロー：晴れた空とビル街の景色がゆっくり横へ流れる。縦書きの信条を重ねる -->
   <section class="relative h-[calc(100svh-72px)] min-h-[560px] max-h-[880px] overflow-hidden bg-navy-900 text-white" data-hero>
     <div class="absolute inset-0 overflow-hidden" data-hero-media aria-hidden="true">
       <img src={heroView} alt="" class="hero-flow" loading="eager" fetchpriority="high" />
@@ -42,6 +42,7 @@ const tiles = [
         </div>
       </div>
     </div>
+    <PhotoNote class="absolute right-4 top-3 !text-white/70 sm:right-8" />
     <div class="absolute bottom-6 right-4 hidden items-center gap-3 font-en text-xs tracking-[0.3em] text-white/70 sm:right-8 sm:flex">
       <span>EST. 2026 TOKYO</span>
       <span class="scroll-cue"></span>
