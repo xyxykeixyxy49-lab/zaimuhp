@@ -107,6 +107,21 @@ const isReview = PUBLIC_SITE_MODE !== 'production';
     <main id="main" class="flex-1">
       <slot />
     </main>
+    <script is:inline>
+      // 開催日（最終日）が過ぎたイベントを「開催済み」に切り替える。日付は日本時間で判断する
+      (function () {
+        var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+        document.querySelectorAll('[data-event-end]').forEach(function (el) {
+          if (el.getAttribute('data-event-end') < today) el.setAttribute('data-ended', '');
+        });
+        // 一覧がすべて開催済みになったら「現在ご案内中の〜はありません」を出す
+        document.querySelectorAll('[data-events-box]').forEach(function (box) {
+          var left = box.querySelectorAll('.hide-if-ended:not([data-ended])').length;
+          var empty = box.querySelector('[data-events-empty]');
+          if (empty) empty.hidden = left > 0;
+        });
+      })();
+    </script>
     <Footer />
     <a href="#top" id="to-top" class="fixed right-4 bottom-4 z-30 grid size-12 place-items-center bg-navy-800/90 text-white opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-blue-600" aria-label="ページの先頭へ戻る">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6" /></svg>
