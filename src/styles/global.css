@@ -143,5 +143,8 @@ html.lenis, html.lenis body { height: auto; }
    収まらない長い語だけは例外的にどこでも折り返す（はみ出し防止）。
    anywhere ではなく break-word にする：anywhere だと横並びの部品（番号「01」など）が
    1文字幅まで縮んで「0／1」と縦に崩れるため（Android の狭い画面で目立った） */
+/* 開催日が過ぎたイベントの切り替え（src/lib/events.ts の説明を参照） */
+[data-event-end]:not([data-ended]) .when-ended, [data-ended] .when-upcoming, .hide-if-ended[data-ended] { display: none !important; }
+
 .budoux { word-break: keep-all; overflow-wrap: break-word; line-break: strict; }
 input, textarea, select { word-break: normal; }

@@ -4,16 +4,19 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import NewsList from '../../components/NewsList.astro';
 import ContactCta from '../../components/ContactCta.astro';
+import { isEnded } from '../../lib/events';
 const news = (await getCollection('news', (n) => !n.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 // 記事が1件もない種類のボタンは出さない
-const cats = ['すべて', ...(['お知らせ', 'イベント', '開催報告'] as const).filter((c) => news.some((n) => n.data.category === c))];
+// イベントは開催日が過ぎると「開催済み」になるので、イベントがあれば「開催済み」のボタンも用意する（該当がなければ隠す）
+const cats = ['すべて', ...(['お知らせ', 'イベント', '開催済み', '開催報告'] as const).filter((c) => news.some((n) => (c === '開催済み' ? n.data.category === 'イベント' : n.data.category === c)))];
+const anyEnded = news.some((n) => isEnded(n));
 ---
 <Base title="お知らせ・イベント" description="compassion consulting株式会社からのお知らせ、セミナーなどのイベント案内。">
   <PageHero en="News & Events" title="お知らせ・イベント" lead="セミナーの日程や、会社からのお知らせを掲載します。" />
   <section class="section">
     <div class="container-x max-w-4xl">
       <div class="flex flex-wrap gap-2" role="tablist" aria-label="種類で絞り込む">
-        {cats.map((c, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-cat={c} class="border border-navy-800/30 px-4 py-1.5 text-sm font-bold text-navy-800 aria-selected:bg-navy-800 aria-selected:text-white">{c}</button>)}
+        {cats.map((c, i) => <button hidden={c === '開催済み' && !anyEnded} type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-cat={c} class="border border-navy-800/30 px-4 py-1.5 text-sm font-bold text-navy-800 aria-selected:bg-navy-800 aria-selected:text-white">{c}</button>)}
       </div>
       <div class="mt-8" id="news-list"><NewsList items={news} /></div>
     </div>
@@ -24,10 +27,18 @@ const cats = ['すべて', ...(['お知らせ', 'イベント', '開催報告'] 
     // 種類のボタンで一覧を絞り込む
     const tabs = document.querySelectorAll<HTMLButtonElement>('[data-cat]');
     const rows = document.querySelectorAll<HTMLLIElement>('#news-list li');
+    // 行の種類。イベントで開催日が過ぎたものは「開催済み」
+    const catOf = (r: HTMLLIElement) => (r.hasAttribute('data-ended') ? '開催済み' : r.dataset.kind);
+    const endedTab = document.querySelector<HTMLButtonElement>('[data-cat="開催済み"]');
+    const endedRows = [...rows].filter((r) => catOf(r) === '開催済み').length;
+    if (endedTab) endedTab.hidden = !endedRows;
+    // 開催前のイベントがなくなったら「イベント」のボタンは隠す
+    const evTab = document.querySelector<HTMLButtonElement>('[data-cat="イベント"]');
+    if (evTab) evTab.hidden = ![...rows].some((r) => catOf(r) === 'イベント');
     tabs.forEach((t) => t.addEventListener('click', () => {
       tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
       const c = t.dataset.cat;
-      rows.forEach((r) => { r.hidden = c !== 'すべて' && r.querySelector('.badge')?.textContent !== c; });
+      rows.forEach((r) => { r.hidden = c !== 'すべて' && catOf(r) !== c; });
     }));
   </script>
 </Base>

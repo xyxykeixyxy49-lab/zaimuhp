@@ -8,10 +8,12 @@ import PhotoNote from '../components/PhotoNote.astro';
 import { services, site, valuesBgPhoto } from '../data/site';
 import SlideBg from '../components/SlideBg.astro';
 import { values, mission, vision } from '../data/company';
+import { eventAttrs, isUpcoming } from '../lib/events';
 
 const news = (await getCollection('news', (n) => !n.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-// 開催予定のイベントは、開催日の近い順にすべてカードで出す（開催が終わったら記事を「開催報告」に変える）
-const events = news.filter((n) => n.data.category === 'イベント').sort((a, b) => (a.data.eventStart?.getTime() ?? 0) - (b.data.eventStart?.getTime() ?? 0));
+// 開催予定のイベントは、開催日の近い順にすべてカードで出す。
+// 開催日が過ぎたら自動でカードが消え、下の一覧で「開催済み」になる（src/lib/events.ts）
+const events = news.filter((n) => isUpcoming(n)).sort((a, b) => (a.data.eventStart?.getTime() ?? 0) - (b.data.eventStart?.getTime() ?? 0));
 // トップの背景：晴れた空とガラスのビル街（Canva の AI で作った画像）。横にゆっくり流れる（往復）
 const heroView = '/photos/ai-hero-buildings.jpg';
 const tiles = [
@@ -86,7 +88,7 @@ const tiles = [
         <a href="/news/" class="btn-outline mt-8 reveal">一覧を見る</a>
       </div>
       <div class="grid gap-8">
-        {events.map((event) => (<div class="grid gap-8">
+        {events.map((event) => (<div class="grid gap-8 hide-if-ended" {...eventAttrs(event)}>
           <a href={`/news/${event.id}/`} class="group card grid gap-3 border-l-4 border-orange-500 !p-6 transition hover:shadow-lg reveal">
             <span class="flex flex-wrap items-center gap-2">
               <span class="badge bg-orange-500 text-white">開催予定のイベント</span>
