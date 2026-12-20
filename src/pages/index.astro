@@ -8,15 +8,14 @@ import PhotoNote from '../components/PhotoNote.astro';
 import { services, site, valuesBgPhoto } from '../data/site';
 import SlideBg from '../components/SlideBg.astro';
 import { values, mission, vision } from '../data/company';
+import { eventAttrs, isUpcoming } from '../lib/events';
 
 const news = (await getCollection('news', (n) => !n.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-// 開催予定のイベントは、開催日の近い順にすべてカードで出す（開催が終わったら記事を「開催報告」に変える）
-const events = news.filter((n) => n.data.category === 'イベント').sort((a, b) => (a.data.eventStart?.getTime() ?? 0) - (b.data.eventStart?.getTime() ?? 0));
-const heroPhotos = [
-  { src: '/photos/nakagawa-5244.jpg', pos: '60% 30%', sp: '30% 30%' },
-  { src: '/photos/nakagawa-5442.jpg', pos: '55% 35%', sp: '28% 35%' },
-  { src: '/photos/nakagawa-5272.jpg', pos: '40% 30%', sp: '15% 30%' },
-];
+// 開催予定のイベントは、開催日の近い順にすべてカードで出す。
+// 開催日が過ぎたら自動でカードが消え、下の一覧で「開催済み」になる（src/lib/events.ts）
+const events = news.filter((n) => isUpcoming(n)).sort((a, b) => (a.data.eventStart?.getTime() ?? 0) - (b.data.eventStart?.getTime() ?? 0));
+// トップの背景：晴れた空とガラスのビル街（Canva の AI で作った画像）。横にゆっくり流れる（往復）
+const heroView = '/photos/ai-hero-buildings.jpg';
 const tiles = [
   { href: '/company/#message', en: 'Message', label: '代表あいさつ' },
   { href: '/company/#values', en: 'Our Values', label: '大切にしていること' },
@@ -27,16 +26,13 @@ const tiles = [
 ];
 ---
 <Base>
-  <!-- ヒーロー：写真がゆっくり切り替わり、縦書きの信条を重ねる -->
+  <!-- ヒーロー：晴れた空とビル街の景色がゆっくり横へ流れる。縦書きの信条を重ねる -->
   <section class="relative h-[calc(100svh-72px)] min-h-[560px] max-h-[880px] overflow-hidden bg-navy-900 text-white" data-hero>
-    <div class="absolute inset-0 overflow-hidden md:left-[32%]" data-hero-media aria-hidden="true">
-      {heroPhotos.map((p, i) => (
-        <div class="hero-slide"><img src={p.src} alt="" style={`--pos:${p.pos};--pos-sp:${p.sp}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} /></div>
-      ))}
-      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/60 via-50% to-navy-950/10 md:bg-gradient-to-r md:from-navy-900 md:via-navy-900/75 md:via-30% md:to-navy-900/0 md:to-70%"></div>
+    <div class="absolute inset-0 overflow-hidden" data-hero-media aria-hidden="true">
+      <img src={heroView} alt="" class="hero-flow" loading="eager" fetchpriority="high" />
+      <!-- 明るい昼の景色でも白い文字が読めるよう、文字の側だけ紺を重ねる -->
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/55 via-45% to-navy-950/5 md:bg-gradient-to-r md:from-navy-900/95 md:via-navy-900/60 md:via-35% md:to-navy-900/0 md:to-65%"></div>
     </div>
-    <!-- 写真の左端は動き（拡大・フェード）で細い線が出ることがあるため、動かない紺の帯でいつも覆う -->
-    <div class="pointer-events-none absolute inset-y-0 left-0 hidden w-[36%] bg-gradient-to-r from-navy-900 from-85% to-navy-900/0 md:block" aria-hidden="true"></div>
     <div class="hero-copy relative container-x flex h-full items-end pb-14 md:items-center md:pb-0" data-hero-content>
       <div class="flex items-start gap-4 min-[360px]:gap-6 sm:gap-10">
         <h1 class="tate font-mincho text-[2rem] font-semibold leading-none sm:text-[3.4rem]" aria-label={site.motto}>利よりも、義を。</h1>
@@ -48,6 +44,7 @@ const tiles = [
         </div>
       </div>
     </div>
+    <PhotoNote class="absolute bottom-2 left-4 !text-white/35 sm:left-8" />
     <div class="absolute bottom-6 right-4 hidden items-center gap-3 font-en text-xs tracking-[0.3em] text-white/70 sm:right-8 sm:flex">
       <span>EST. 2026 TOKYO</span>
       <span class="scroll-cue"></span>
@@ -91,7 +88,7 @@ const tiles = [
         <a href="/news/" class="btn-outline mt-8 reveal">一覧を見る</a>
       </div>
       <div class="grid gap-8">
-        {events.map((event) => (<div class="grid gap-8">
+        {events.map((event) => (<div class="grid gap-8 hide-if-ended" {...eventAttrs(event)}>
           <a href={`/news/${event.id}/`} class="group card grid gap-3 border-l-4 border-orange-500 !p-6 transition hover:shadow-lg reveal">
             <span class="flex flex-wrap items-center gap-2">
               <span class="badge bg-orange-500 text-white">開催予定のイベント</span>
