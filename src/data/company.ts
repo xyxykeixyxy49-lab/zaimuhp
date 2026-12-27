@@ -54,8 +54,8 @@ export const trainers = [
     name: '小出 啓一朗',
     kana: 'こいで けいいちろう',
     role: '講師',
-    photo: '',
-    // 【要確認】肩書・紹介文・写真（撮影後に差し替え）
+    photo: '/photos/koide-profile.jpg',
+    // 【要確認】肩書・紹介文
     bio: '経営シミュレーション研修の講師。研修の運営に加え、ホームページや公式LINEなど、お客様との接点をつくる仕組みづくりを担当している。',
   },
 ] as const;

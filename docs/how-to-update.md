@@ -45,7 +45,7 @@ Cloudflare の設定（環境変数）で変えます。コードの変更はい
 | `PUBLIC_SITE_MODE` | `review`（確認用：検索に出さない・フォームはテスト送信）／`production`（一般公開） |
 
 ## 写真
-`public/photos/` にあります（中川さん提供のプロ撮影写真。実際の写真なので「AI生成」の表示は不要）。AIで作った画像を使うときは、画像の近くに小さく「※写真はイメージです」と添えてください（`src/components/PhotoNote.astro`。事業の写真は `src/data/site.ts` の `photoAi: true` で自動的に出ます）。
+`public/photos/` にあります（中川さん提供のプロ撮影写真と、講師・小出の写真 `koide-profile.jpg`。実際の写真なので「AI生成」の表示は不要）。AIで作った画像を使うときは、画像の近くに小さく「※写真はイメージです」と添えてください（`src/components/PhotoNote.astro`。事業の写真は `src/data/site.ts` の `photoAi: true` で自動的に出ます）。
 
 「大切にしていること」の背景（`tokyo-skyline.jpg`）だけは Unsplash の無料写真です（Unsplashライセンス：商用利用可・クレジット表記不要。出典 https://unsplash.com/photos/2WHTac8jVA8 ）。差し替えは `src/data/site.ts` の `valuesBgPhoto` を変えるだけで、トップと会社概要の両方が変わります。
 
