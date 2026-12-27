@@ -9,8 +9,10 @@ import { parseHTML } from 'linkedom';
 import { HTMLProcessingParser, jaModel } from 'budoux';
 
 // カタカナ3文字以上 + 漢字 の境目
-const KATA_KANJI = /[ァ-ヶー]{3}[一-龯]/;
-const KATA_KANJI_SPLIT = /(?<=[ァ-ヶー]{3})(?=[一-龯])/;
+// 漢字2字以上→カタカナ3字以上の境目（「経営シミュレーション」の「経営｜シミュレーション」）でも折り返せるようにする
+// （スマホの大きな見出しで「「実践型経営シミュレーション」が1かたまりのまま入りきらず、語の途中で切れていた）
+const KATA_KANJI = /[ァ-ヶー]{3}[一-龯]|[一-龯]{2}[ァ-ヶー]{3}/;
+const KATA_KANJI_SPLIT = /(?<=[ァ-ヶー]{3})(?=[一-龯])|(?<=[一-龯]{2})(?=[ァ-ヶー]{3})/;
 
 async function* htmlFiles(dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
